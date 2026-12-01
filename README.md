@@ -38,7 +38,8 @@ index.html              Page shell, meta tags, all global CSS, and a <noscript> 
 privacy.html            English privacy policy (built as a second Vite entry)
 public/hr/privacy.html  Croatian privacy policy (static)
 src/main.jsx            Homepage, shared header/footer and routing
-src/WorkPage.jsx        Work page and scrolling collaborator strip
+src/WorkPage.jsx        Work page
+src/ClientStrip.jsx     Scrolling collaborator strip on the homepage only
 src/work-data.js        Bilingual project descriptions, references and Work-page fallback
 public/                 Images, flags, fonts, sitemap.xml, llms.txt, robots.txt
 vercel.json             Redirects for retired URLs, and the SPA rewrite to index.html

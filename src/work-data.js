@@ -2,48 +2,57 @@ export const workContent = {
   en: {
     title: "Work — Nos Astra",
     description: "Client projects and digital products built by Nos Astra: Ehi Babić, Concept One, Studio KERRI, Welcome Book and the Advent Calendar.",
-    kicker: "Built by Nos Astra", heading: "Work.",
-    lead: "Custom applications, websites and digital products. A selection of the things we’ve built for businesses and their customers.",
-    home: "Back to home", trust: "Clients and collaborators", clients: "Client projects", products: "Nos Astra products",
-    clientNote: "Built around the way each business works.", productNote: "Products we designed and built under Nos Astra.",
-    cta: "Have something you’d like to build?", ctaCopy: "Tell us what you have in mind. We’ll work out what it needs and how to make it happen.", contact: "Get in touch", ownership: "Designed and built by Nos Astra"
+    kicker: "Selected work", heading: "Work that made it", accent: "into the world.",
+    lead: "Client projects and products designed, built and put to work through Nos Astra.",
+    clients: "Client work", products: "Products",
+    clientNote: "",
+    productNote: "",
+    cta: "Have something you’d like to build?", contact: "Get in touch", ownership: "Designed and built by Nos Astra",
+    actions: {case: "View case study", website: "Visit website", demo: "Try the demo", product: "Explore project"}
   },
   hr: {
     title: "Radovi — Nos Astra",
     description: "Projekti za klijente i digitalni proizvodi izrađeni u Nos Astri: Ehi Babić, Concept One, Studio KERRI, Welcome Book i Adventski kalendar.",
-    kicker: "Izrađeno u Nos Astri", heading: "Radovi.",
-    lead: "Prilagođene aplikacije, web-stranice i digitalni proizvodi. Izbor onoga što smo izradili za poduzeća i njihove kupce.",
-    home: "Povratak na početnu", trust: "Klijenti i suradnici", clients: "Projekti za klijente", products: "Proizvodi Nos Astre",
-    clientNote: "Prilagođeno načinu na koji pojedino poduzeće radi.", productNote: "Proizvodi koje smo osmislili i izradili u Nos Astri.",
-    cta: "Imate ideju koju želite ostvariti?", ctaCopy: "Recite nam što imate na umu. Zajedno ćemo odrediti što je potrebno i kako to izraditi.", contact: "Javite nam se", ownership: "Osmislila i izradila Nos Astra"
+    kicker: "Odabrani radovi", heading: "Ideje koje su", accent: "postale stvarnost.",
+    lead: "Projekti za klijente i proizvodi osmišljeni, izrađeni i pokrenuti u Nos Astri.",
+    clients: "Projekti za klijente", products: "Proizvodi",
+    clientNote: "",
+    productNote: "",
+    cta: "Imate ideju koju želite ostvariti?", contact: "Javite nam se", ownership: "Osmislila i izradila Nos Astra",
+    actions: {case: "Pogledajte projekt", website: "Posjetite stranicu", demo: "Isprobajte demo", product: "Više o projektu"}
   }
 };
 
 export const projects = [
   {
-    id: "ehi-babic", name: "Ehi Babić", kind: "client", image: "ehi-work-diary.png", mobile: true,
-    en: {type: "Custom web application", title: "A construction diary that goes to work on site.", description: "A mobile-first application for daily site updates, photos and practical follow-ups. Workers choose a site, record what happened and flag missing materials, extra work or delays in one place.", features: ["Daily site records", "Photo uploads", "Follow-ups"], alt: "Ehi Babić construction diary showing site selection, photo uploads and daily updates"},
-    hr: {type: "Prilagođena web-aplikacija", title: "Dnevnik radova koji ide s ekipom na gradilište.", description: "Aplikacija za dnevne zapise s gradilišta, fotografije i praćenje otvorenih pitanja, prilagođena mobitelu. Radnici odabiru gradilište, bilježe što je napravljeno i označavaju manjak materijala, dodatne radove ili zastoje na jednom mjestu.", features: ["Dnevni zapisi", "Fotografije", "Praćenje radova"], alt: "Dnevnik radova Ehi Babić s odabirom gradilišta, fotografijama i dnevnim zapisima"}
+    id: "ehi-babic", name: "Ehi Babić", kind: "client", image: "ehi-work-diary.png", theme: "paper", portrait: true,
+    links: [{url: "https://www.tamara.rocks/ehi-babic.html", type: "case"}],
+    en: {type: "Ehi Babić · Client project", title: "Construction site diary", description: "A private web application that makes daily progress, photos and follow-ups easier to capture.", alt: "Ehi Babić construction diary on mobile"},
+    hr: {type: "Ehi Babić · Projekt za klijenta", title: "Dnevnik radova", description: "Privatna web-aplikacija za jednostavnije bilježenje dnevnih radova, fotografija i otvorenih pitanja s gradilišta.", alt: "Dnevnik radova Ehi Babić na mobitelu"}
   },
   {
-    id: "concept-one", name: "Concept One", kind: "client", image: "concept-one-hero.jpg",
-    en: {type: "Website and custom offer system", title: "A clearer way to present a broad offer.", description: "A website for a business with a wide range of building products and services, paired with a custom offer system. Clear product categories and consistent presentation help turn a complex offer into an easier sales conversation.", features: ["Website", "Custom offers", "Sales presentations"], alt: "Concept One website presenting its building products and services"},
-    hr: {type: "Web-stranica i sustav za ponude", title: "Jasniji način predstavljanja široke ponude.", description: "Web-stranica za poduzeće sa širokom ponudom građevinskih proizvoda i usluga, uz prilagođeni sustav za izradu ponuda. Jasne kategorije i ujednačena prezentacija olakšavaju predstavljanje složene ponude kupcima.", features: ["Web-stranica", "Prilagođene ponude", "Prodajne prezentacije"], alt: "Web-stranica Concept One s prikazom građevinskih proizvoda i usluga"}
+    id: "concept-one", name: "Concept One", kind: "client", image: "concept-one-hero.jpg", theme: "lavender",
+    links: [{url: "https://www.tamara.rocks/concept-one.html", type: "case"}],
+    en: {type: "Concept One · Client project", title: "Website & custom web application", description: "A website and offer system that makes a broad construction service easier to understand and sell.", alt: "Concept One website"},
+    hr: {type: "Concept One · Projekt za klijenta", title: "Web stranica i aplikacija po mjeri", description: "Web stranica i sustav za ponude koji olakšavaju predstavljanje i prodaju široke ponude građevinskih proizvoda i usluga.", alt: "Web stranica Concept One"}
   },
   {
-    id: "kerri", name: "Studio KERRI Design", kind: "client", image: "kerri-hero.jpg",
-    en: {type: "Visual catalogue website", title: "The showroom experience starts online.", description: "A visual catalogue for a tile, bathroom and interior showroom. Product categories, collections and represented brands give visitors a clear way to explore the range before visiting in person.", features: ["Product catalogue", "Brand showcase", "Responsive design"], alt: "Studio KERRI Design website showcasing tiles, bathrooms and interiors"},
-    hr: {type: "Web-stranica s vizualnim katalogom", title: "Doživljaj salona počinje na internetu.", description: "Vizualni katalog za salon keramike, kupaonske opreme i interijera. Kategorije proizvoda, kolekcije i zastupljeni brendovi posjetiteljima olakšavaju istraživanje ponude prije dolaska u salon.", features: ["Katalog proizvoda", "Predstavljanje brendova", "Responzivni dizajn"], alt: "Web-stranica Studija KERRI Design s keramikom, kupaonicama i interijerima"}
+    id: "kerri", name: "Studio KERRI Design", kind: "client", image: "kerri-hero.jpg", theme: "pink",
+    links: [{url: "https://www.tamara.rocks/kerri.html", type: "case"}, {url: "https://www.kerri.hr/", type: "website"}],
+    en: {type: "Client project", title: "Studio KERRI Design", description: "A visual catalogue website for a long-established tile, bathroom and interior showroom.", alt: "Studio KERRI Design website"},
+    hr: {type: "Projekt za klijenta", title: "Studio KERRI Design", description: "Web stranica s vizualnim katalogom za etablirani salon keramike, kupaonske opreme i interijera.", alt: "Web stranica Studija KERRI Design"}
   },
   {
-    id: "welcome-book", name: "Welcome Book", kind: "product", image: "welcome-book-phone.png", mobile: true,
-    en: {type: "Digital guest guide", title: "One QR code. Everything a guest needs.", description: "A multilingual guide for holiday rentals, shaped around each property. Guests scan a QR code to find Wi-Fi details, house rules, local recommendations and useful contacts, with direct access to calls, WhatsApp and Maps.", features: ["QR access", "Multiple languages", "Property information"], alt: "Welcome Book on a phone with Wi-Fi, house rules, apartments and local recommendations"},
-    hr: {type: "Digitalni vodič za goste", title: "Jedan QR kod. Sve što gostu treba.", description: "Višejezični vodič za turistički smještaj, prilagođen svakom objektu. Gosti skeniranjem QR koda pronalaze Wi-Fi podatke, kućni red, lokalne preporuke i korisne kontakte, uz izravan pristup pozivima, WhatsAppu i kartama.", features: ["Pristup QR kodom", "Više jezika", "Podaci o smještaju"], alt: "Welcome Book na mobitelu s Wi-Fi podacima, kućnim redom, apartmanima i preporukama"}
+    id: "welcome-book", name: "Welcome Book", kind: "product", image: "welcome-book-phone.png", theme: "pink", contain: true,
+    links: [{url: "https://welcomebook.eu/", type: "website"}, {url: "https://www.tamara.rocks/welcome-book.html", type: "product"}],
+    en: {type: "Product", title: "Welcome Book", description: "A digital guest guide that gives holiday-rental guests the essentials from one QR code.", alt: "Welcome Book guest guide on a phone"},
+    hr: {type: "Proizvod", title: "Welcome Book", description: "Digitalni vodič koji gostima turističkog smještaja daje sve osnovne informacije putem jednog QR koda.", alt: "Welcome Book vodič za goste na mobitelu"}
   },
   {
-    id: "advent-calendar", name: "Advent Calendar", hrName: "Adventski kalendar", kind: "product", image: "advent-calendar.jpg",
-    en: {type: "E-commerce campaign tool", title: "A new reason to visit the webshop each day.", description: "A branded online Advent calendar with a new offer behind each day’s door from 1 to 24 December. Built for webshops, with daily promotions and discount codes that apply in the cart.", features: ["Branded calendar", "Daily offers", "Cart discounts"], alt: "Online Advent calendar with 24 gift doors and daily webshop offers"},
-    hr: {type: "Alat za webshop kampanje", title: "Novi razlog za posjet webshopu svaki dan.", description: "Brendirani online adventski kalendar s novom ponudom iza svakih vrata od 1. do 24. prosinca. Izrađen za webshopove, uz dnevne promocije i kodove za popust koji se primjenjuju u košarici.", features: ["Brendirani kalendar", "Dnevne ponude", "Popusti u košarici"], alt: "Online adventski kalendar s 24 poklona i dnevnim ponudama webshopa"}
+    id: "advent-calendar", name: "Advent Calendar", hrName: "Adventski kalendar", kind: "product", image: "advent-calendar.jpg", theme: "peach",
+    links: [{url: "https://demo.nosastra.co/vosak-i-miris/kalendar?dan=6", type: "demo"}, {url: "https://www.tamara.rocks/advent-calendar.html", type: "product"}],
+    en: {type: "Christmas marketing campaign", title: "Advent calendar", description: "A branded online advent calendar for webshops: a new door and offer every day from 1 to 24 December, with discount codes that apply themselves in the cart.", alt: "Online advent calendar with 24 gift doors"},
+    hr: {type: "Božićna marketinška kampanja", title: "Adventski kalendar", description: "Brendirani online adventski kalendar za webshopove: nova vrata i ponuda svaki dan od 1. do 24. prosinca, uz kodove za popust koji se automatski primjenjuju u košarici.", alt: "Online adventski kalendar s 24 poklona"}
   }
 ];
 
@@ -57,8 +66,8 @@ export const collaborators = [
 ];
 
 export function workFallback(language) {
-  const c=workContent[language];
-  const home=language==='hr'?'/hr':'/';
-  const escape=value=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
-  return `<noscript><main class="work-page"><section class="work-hero"><div class="shell"><a class="work-back" href="${home}">${c.home}</a><p class="kicker">${c.kicker}</p><h1>${c.heading}</h1><p class="work-lead">${c.lead}</p></div></section><div class="shell">${['client','product'].map(kind=>`<section class="work-section"><h2>${kind==='client'?c.clients:c.products}</h2><div class="portfolio-grid">${projects.filter(p=>p.kind===kind).map(p=>{const t=p[language];return `<article class="portfolio-card"><div class="portfolio-image${p.mobile?' is-mobile':''}"><img src="/work/${p.image}" alt="${escape(t.alt)}" loading="lazy"></div><div class="portfolio-copy"><p class="kicker">${t.type}</p><h3>${escape(language==='hr'?(p.hrName||p.name):p.name)}</h3><p>${escape(t.description)}</p></div></article>`;}).join('')}</div></section>`).join('')}<section class="work-contact"><h2>${c.cta}</h2><p>${c.ctaCopy}</p><a class="button" href="mailto:hello@nosastra.co">hello@nosastra.co</a></section></div></main></noscript>`;
+  const c = workContent[language];
+  const home = language === "hr" ? "/hr" : "/";
+  const escape = value => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
+  return `<noscript><main class="work-page"><div class="work-hero"><p class="kicker">${c.kicker}</p><h1>${c.heading} <em>${c.accent}</em></h1><p class="work-lead">${c.lead}</p></div>${["client", "product"].map(kind => `<section class="work-section"><div class="work-section-heading"><h2>${kind === "client" ? c.clients : c.products}</h2>${(kind === "client" ? c.clientNote : c.productNote) ? `<p>${kind === "client" ? c.clientNote : c.productNote}</p>` : ""}</div><div class="portfolio-grid">${projects.filter(p => p.kind === kind).map(p => {const t = p[language]; return `<article class="portfolio-card portfolio-${p.theme}"><div class="portfolio-copy"><p class="portfolio-label">${t.type}</p><h3>${escape(t.title)}</h3><p class="portfolio-description">${escape(t.description)}</p><div class="portfolio-links">${p.links.map(link => ["case", "product"].includes(link.type) ? `<a href="${language === "hr" ? "/hr" : ""}/work/${p.id}">${c.actions[link.type]} →</a>` : `<a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer">${c.actions[link.type]} ↗</a>`).join("")}</div></div><a class="portfolio-image${p.contain ? " is-phone" : ""}" href="${language === "hr" ? "/hr" : ""}/work/${p.id}"><img src="/work/${p.image}" alt="${escape(t.alt)}" loading="lazy"></a></article>`;}).join("")}</div></section>`).join("")}<div class="work-contact"><p>${c.ownership}</p><a href="${home}#contact">${c.cta} <span>${c.contact} ↗</span></a></div></main></noscript>`;
 }

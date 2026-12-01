@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import "@fontsource-variable/plus-jakarta-sans";
 
 import { createRoot } from "react-dom/client";
 
@@ -6,8 +7,10 @@ import { Analytics } from "@vercel/analytics/react";
 
 import { SpeedInsights } from "@vercel/speed-insights/react";
 
-import { WorkPage } from "./WorkPage.jsx";
-import { workContent } from "./work-data.js";
+import { WorkPage, ProjectPage } from "./WorkPage.jsx";
+import { ClientStrip } from "./ClientStrip.jsx";
+import { workContent, projects } from "./work-data.js";
+import { detailContent } from "./work-detail-data.js";
 
 
 
@@ -127,7 +130,7 @@ const content = {
     ],
     "languageLabel": "Read this site in English",
     "title": "Nos Astra: softverski i AI studio",
-    "description": "Softver po mjeri, integracija AI-ja u poslovne procese te praktične AI radionice i edukacije. Nos Astra izrađuje web-stranice, aplikacije i poslovne alate u Hrvatskoj.",
+    "description": "Softver po mjeri, integracija AI-ja u poslovne procese te praktične AI radionice i edukacije. Nos Astra izrađuje web stranice, aplikacije i poslovne alate u Hrvatskoj.",
     "hero": [
       "SOFTWARE & AI STUDIO",
       "Softver po mjeri. AI u praksi.",
@@ -142,7 +145,7 @@ const content = {
         [
           "Izrada",
           "Softver po mjeri",
-          "Web-stranice, web-aplikacije i poslovni alati prilagođeni načinu na koji Vaše poslovanje funkcionira."
+          "Web stranice, web-aplikacije i poslovni alati prilagođeni načinu na koji Vaše poslovanje funkcionira."
         ],
         [
           "Integracija",
@@ -164,8 +167,8 @@ const content = {
         [
           "custom-software",
           "01",
-          "Softver po mjeri, web-stranice i poslovni alati",
-          "Od web-stranice koja donosi upite do aplikacije koju Vaš tim koristi svaki dan. Izrađujemo web-aplikacije, interne alate, portale za klijente i nadzorne ploče prilagođene Vašem poslovanju te ih povezujemo sa sustavima koje već koristite."
+          "Softver po mjeri, web stranice i poslovni alati",
+          "Od web stranice koja donosi upite do aplikacije koju Vaš tim koristi svaki dan. Izrađujemo web-aplikacije, interne alate, portale za klijente i nadzorne ploče prilagođene Vašem poslovanju te ih povezujemo sa sustavima koje već koristite."
         ],
         [
           "ai-workflows",
@@ -239,9 +242,11 @@ function LanguageFlag({ hr }) {
 function Header({ t, hr, path = "/" }) {
   return <header className="site-header"><div className="shell nav">
     <a className="brand" href={localPath("/", hr)} aria-label="Nos Astra home"><Brand /></a>
-    <div className="nav-links">
+    <nav className="nav-links" aria-label={hr ? "Glavna navigacija" : "Main navigation"}>
+      <a href={localPath("/", hr)} aria-current={path === "/" ? "page" : undefined}>{hr ? "Početna" : "Home"}</a>
+      <a href={localPath("/work", hr)} aria-current={path.startsWith("/work") ? "page" : undefined}>{hr ? "Radovi" : "Work"}</a>
       <a className="language-link" href={localPath(path, !hr)} aria-label={t.languageLabel} title={hr ? "English" : "Hrvatski"}><LanguageFlag hr={hr} /></a>
-    </div>
+    </nav>
   </div></header>;
 }
 
@@ -313,16 +318,21 @@ function FinalCta({ t, hr }) {
   </div></div></section>;
 }
 
-function Home({ t, hr }) { return <main id="top"><section className="hero"><div className="hero-content"><div><p className="kicker">{t.hero[0]}</p><h1>{t.hero[1]}</h1><p className="hero-copy">{t.hero[2]}</p><div className="hero-actions"><a className="hero-cta" href="#contact"><span className="hero-cta-face">{t.hero[3]}</span></a><a className="hero-secondary" href={localPath("/work", hr)}>{t.hero[4]}</a></div></div></div><div className="hero-image"><picture><source media="(max-width: 800px)" srcSet="/nos-astra-hero-mobile-v1.webp" type="image/webp" /><source srcSet="/nos-astra-hero-desktop-v5.webp" type="image/webp" /><img src="/nos-astra-hero-desktop-v5.png" width="1672" height="941" fetchPriority="high" alt={hr ? "Apstraktna zvjezdana skulptura u maslinastim i grafitnim tonovima" : "Abstract olive and graphite star sculpture"} /></picture></div></section><AudienceDoors t={t} hr={hr} /><div id="studio-services"><Services t={t} /></div><HowWeWork t={t} /><FinalCta t={t} hr={hr} /></main>; }
+function Home({ t, hr }) { return <main id="top"><section className="hero"><div className="hero-content"><div><p className="kicker">{t.hero[0]}</p><h1>{t.hero[1].split(/(?<=\.) /).map((line) => <span className="hero-line" key={line}>{line}</span>)}</h1><p className="hero-copy">{t.hero[2]}</p><div className="hero-actions"><a className="hero-cta" href="#contact"><span className="hero-cta-face">{t.hero[3]}</span></a><a className="hero-secondary" href={localPath("/work", hr)}>{t.hero[4]}</a></div></div></div><div className="hero-image"><picture><source media="(max-width: 800px)" srcSet="/nos-astra-hero-mobile-v1.webp" type="image/webp" /><source srcSet="/nos-astra-hero-desktop-v5.webp" type="image/webp" /><img src="/nos-astra-hero-desktop-v5.png" width="1672" height="941" fetchPriority="high" alt={hr ? "Apstraktna zvjezdana skulptura u maslinastim i grafitnim tonovima" : "Abstract olive and graphite star sculpture"} /></picture></div><ClientStrip hr={hr} /></section><AudienceDoors t={t} hr={hr} /><div id="studio-services"><Services t={t} /></div><HowWeWork t={t} /><FinalCta t={t} hr={hr} /></main>; }
 
 function Footer({ t, hr }) { const contactEmail = "hello@nosastra.co"; return <footer className="site-footer"><div className="shell"><div className="footer-main"><div className="footer-brand"><a className="brand" href={localPath("/", hr)} aria-label="Nos Astra home"><Brand /></a><p className="footer-tagline">Software &amp; AI Studio</p></div><nav className="footer-nav" aria-label={hr ? "Navigacija u podnožju" : "Footer navigation"}><a href={`mailto:${contactEmail}`}>{contactEmail} ↗</a></nav><div className="footer-legal"><p>© {new Date().getFullYear()} Nos Astra.</p><div className="footer-legal-links"><a href={hr ? "/hr/privacy.html" : "/privacy.html"}>{t.footer[4]}</a><details className="business-details"><summary>{hr ? "Podaci o poslovanju" : "Legal information"}</summary><dl><dt>{hr ? "Registrirani naziv" : "Registered business name"}</dt><dd>Nos Astra, obrt za računalno programiranje i savjetovanje, vl. Tamara Martinović, Njivice, Cvjetni trg 3</dd><dt>{hr ? "Vlasnica" : "Owner"}</dt><dd>Tamara Martinović</dd><dt>{hr ? "Sjedište" : "Registered address"}</dt><dd>Cvjetni trg 3, Njivice, {hr ? "Hrvatska" : "Croatia"}</dd><dt>OIB</dt><dd>23795034700</dd><dt>{hr ? "Matični broj obrta" : "Craft registration number"}</dt><dd>99335433</dd><dt>{hr ? "Registar" : "Register"}</dt><dd>{hr ? "Obrtni registar Republike Hrvatske" : "Croatian Craft Register"}</dd><dt>{hr ? "Datum upisa" : "Registration date"}</dt><dd>15.07.2026.</dd><dt>Email</dt><dd><a href="mailto:hello@nosastra.co">hello@nosastra.co</a></dd></dl></details></div></div></div></div></footer>; }
 
 function App() {
   const rawPath = window.location.pathname.replace(/\/$/, "") || "/";
   const hr = /^\/hr(?:\/|$)/.test(rawPath);
-  const path = (hr ? rawPath.replace(/^\/hr/, "") : rawPath) === "/work" ? "/work" : "/";
-  const t = content[hr ? "hr" : "en"];
-  const metadata = path === "/work" ? workContent[hr ? "hr" : "en"] : t;
+  const subPath = hr ? rawPath.replace(/^\/hr/, "") : rawPath;
+  const project = projects.find(p => subPath === `/work/${p.id}`);
+  const path = project ? subPath : subPath === "/work" ? "/work" : "/";
+  const language = hr ? "hr" : "en";
+  const t = content[language];
+  const metadata = project
+    ? { title: `${project[language].title} — Nos Astra`, description: detailContent[language].projects[project.id].tagline }
+    : path === "/work" ? workContent[language] : t;
   useEffect(() => {
     const url = "https://www.nosastra.co" + localPath(path, hr);
     document.documentElement.lang = hr ? "hr" : "en";
@@ -342,6 +352,6 @@ function App() {
     addEventListener("scroll", onScroll, { passive: true }); onScroll();
     return () => removeEventListener("scroll", onScroll);
   }, []);
-  return <><Header t={t} hr={hr} path={path} />{path === "/work" ? <WorkPage hr={hr} /> : <Home t={t} hr={hr} />}<Footer t={t} hr={hr} /><Analytics /><SpeedInsights /></>;
+  return <><Header t={t} hr={hr} path={path} />{project ? <ProjectPage hr={hr} project={project} /> : path === "/work" ? <WorkPage hr={hr} /> : <Home t={t} hr={hr} />}<Footer t={t} hr={hr} /><Analytics /><SpeedInsights /></>;
 }
 createRoot(document.getElementById("root")).render(<App />);

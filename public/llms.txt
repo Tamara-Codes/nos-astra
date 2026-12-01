@@ -35,7 +35,7 @@ Clients work directly with Tamara from the first conversation through delivery. 
 
 ## Hrvatski
 
-Nos Astra je neovisni softverski i AI studio u Hrvatskoj. Izrađuje softver po mjeri, uvodi AI u poslovne procese te održava praktične AI radionice i edukacije za pojedince i timove. Web-stranice i poslovni alati za mala poduzeća dio su ponude softvera po mjeri.
+Nos Astra je neovisni softverski i AI studio u Hrvatskoj. Izrađuje softver po mjeri, uvodi AI u poslovne procese te održava praktične AI radionice i edukacije za pojedince i timove. Web stranice i poslovni alati za mala poduzeća dio su ponude softvera po mjeri.
 
 - Početna: https://www.nosastra.co/hr
 - Radovi: https://www.nosastra.co/hr/work

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nos Astra — Font pairings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&family=Schibsted+Grotesk:wght@400;500;600;700&family=Instrument+Serif&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Young+Serif&family=DM+Serif+Display&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #161817; --panel: #1d201e; --paper: #f1efe8; --muted: #a9aca3;
+    --olive: #b3c589; --olive-light: #cddba8; --line: rgba(241,239,232,.14);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #101211; color: var(--paper); font-family: system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .top { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; padding: 14px 24px; background: rgba(16,18,17,.94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); font-family: system-ui, sans-serif; }
+  .top h1 { margin: 0; font-size: 15px; font-weight: 600; }
+  .top p { margin: 0; color: var(--muted); font-size: 13px; }
+  .toggle { margin-left: auto; display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .toggle button { border: 0; background: none; color: var(--muted); font: inherit; font-size: 13px; padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+  .toggle button[aria-pressed="true"] { background: var(--olive); color: var(--ink); font-weight: 600; }
+  main { display: grid; grid-template-columns: repeat(auto-fill, minmax(560px, 1fr)); gap: 28px; padding: 28px 24px 80px; max-width: 1500px; margin: 0 auto; }
+  @media (max-width: 640px) { main { grid-template-columns: 1fr; padding-inline: 12px; } }
+  .card { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--ink); display: flex; flex-direction: column; }
+  .card.is-fav { border-color: var(--olive); box-shadow: 0 0 0 1px var(--olive); }
+  .meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; background: var(--panel); border-bottom: 1px solid var(--line); font-family: system-ui, sans-serif; }
+  .meta strong { font-size: 14px; font-weight: 600; }
+  .meta span { color: var(--muted); font-size: 12px; margin-left: 8px; }
+  .meta button { border: 1px solid var(--line); background: none; color: var(--muted); font: inherit; font-size: 12px; padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+  .card.is-fav .meta button { background: var(--olive); border-color: var(--olive); color: var(--ink); font-weight: 600; }
+  .bar { display: flex; align-items: center; justify-content: space-between; padding: 16px 22px; border-bottom: 1px solid var(--line); }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 600; letter-spacing: -.02em; line-height: 1; }
+  .brand i { color: var(--olive); font-style: normal; font-size: 20px; }
+  .brand em { color: var(--olive); font-style: normal; }
+  .links { display: flex; gap: 6px; font-size: 14px; color: var(--muted); }
+  .links a { padding: 7px 13px; border-radius: 999px; }
+  .links a.on { color: var(--paper); background: rgba(179,197,137,.12); }
+  .body { padding: 34px 26px 30px; display: grid; gap: 26px; }
+  .eyebrow { margin: 0 0 14px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--olive); }
+  .hero { margin: 0 0 16px; font-size: clamp(44px, 5.6vw, 72px); line-height: 1; }
+  .lede { margin: 0; max-width: 46ch; color: var(--muted); font-size: 17px; line-height: 1.55; }
+  .btns { display: flex; gap: 12px; align-items: center; margin-top: 22px; font-size: 14px; }
+  .btn { background: var(--olive); color: var(--ink); font-weight: 700; padding: 12px 22px; border-radius: 12px; }
+  .ghost { border-bottom: 1px solid var(--paper); padding-bottom: 2px; font-weight: 500; }
+  hr { border: 0; border-top: 1px solid var(--line); width: 100%; margin: 0; }
+  .h2 { margin: 0 0 14px; font-size: 34px; line-height: 1.08; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .step { border-top: 1px solid var(--line); padding-top: 12px; }
+  .step b { display: block; font-size: 22px; font-weight: 500; margin-bottom: 4px; }
+  .step span { color: var(--muted); font-size: 13.5px; line-height: 1.45; }
+  .proj h3 { margin: 4px 0 8px; font-size: 26px; line-height: 1.1; }
+  .proj p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; max-width: 52ch; }
+  .tag { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--olive); }
+  .sample { font-size: 13px; color: var(--muted); letter-spacing: .02em; }
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Nos Astra · font pairings</h1>
+  <p>Headline font + body font. First row keeps Fraunces for headings and tries livelier body fonts; the last cards swap the headline font too. Click “Favourite” to mark the ones you like.</p>
+  <div class="toggle" role="group" aria-label="Language">
+    <button id="en" aria-pressed="true">English</button>
+    <button id="hr" aria-pressed="false">Hrvatski</button>
+  </div>
+</div>
+<main id="grid"></main>
+
+<script>
+const TEXT = {
+  en: {
+    nav: ["Home", "Work"], eyebrow: "Software & AI studio",
+    hero: "Custom software. Practical AI.",
+    lede: "We build the software your business needs, bring AI into everyday workflows, and teach you and your team how to use it.",
+    cta: ["Get in touch", "See our work"],
+    h2: "Three ways to work with Nos Astra",
+    steps: [["Build", "Custom software for your business"], ["Integrate", "AI inside everyday workflows"], ["Teach", "Hands-on training for your team"]],
+    tag: "Client project", proj: "Booking system for a ceramics studio",
+    projp: "A calm, fast booking and invoicing tool that replaced three spreadsheets and a lot of email.",
+    sample: "Aa Bb Cc 0123456789 — ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+  },
+  hr: {
+    nav: ["Početna", "Radovi"], eyebrow: "Studio za softver i AI",
+    hero: "Softver po mjeri. Praktična umjetna inteligencija.",
+    lede: "Gradimo softver koji vašem poslovanju treba, uvodimo AI u svakodnevne procese i učimo vas i vaš tim kako ga koristiti.",
+    cta: ["Javite nam se", "Pogledajte radove"],
+    h2: "Tri načina suradnje s Nos Astra",
+    steps: [["Gradimo", "Softver po mjeri za vaše poslovanje"], ["Integriramo", "AI u svakodnevne procese"], ["Učimo", "Praktična edukacija za vaš tim"]],
+    tag: "Projekt za klijenta", proj: "Sustav rezervacija za keramički studio",
+    projp: "Miran, brz alat za rezervacije i fakturiranje koji je zamijenio tri tablice i puno e-pošte.",
+    sample: "Aa Bb Cc Čč Ćć Šš Žž Đđ 0123456789"
+  }
+};
+
+// heading/body are CSS font-family stacks; hw = heading weight, ls = heading letter-spacing
+const FONTS = [
+  { name: "Fraunces + Helvetica (current)", note: "What the site has now", h: "'Fraunces', Georgia, serif", b: "'Helvetica Neue', Helvetica, Arial, sans-serif", hw: 500, ls: "-.04em" },
+  { name: "Fraunces + Instrument Sans", note: "Refined, slightly editorial body", h: "'Fraunces', Georgia, serif", b: "'Instrument Sans', sans-serif", hw: 500, ls: "-.04em" },
+  { name: "Fraunces + DM Sans", note: "Soft geometric, friendly", h: "'Fraunces', Georgia, serif", b: "'DM Sans', sans-serif", hw: 500, ls: "-.04em" },
+  { name: "Fraunces + Figtree", note: "Clean with a bit of warmth", h: "'Fraunces', Georgia, serif", b: "'Figtree', sans-serif", hw: 500, ls: "-.04em" },
+  { name: "Fraunces + Plus Jakarta Sans", note: "Modern, polished, a touch of personality", h: "'Fraunces', Georgia, serif", b: "'Plus Jakarta Sans', sans-serif", hw: 500, ls: "-.04em" },
+  { name: "Fraunces + Schibsted Grotesk", note: "Confident, newsroom feel", h: "'Fraunces', Georgia, serif", b: "'Schibsted Grotesk', sans-serif", hw: 500, ls: "-.04em" },
+  { name: "Fraunces + Bricolage Grotesque", note: "Characterful, memorable body", h: "'Fraunces', Georgia, serif", b: "'Bricolage Grotesque', sans-serif", hw: 500, ls: "-.04em" },
+  { name: "Fraunces + Outfit", note: "Round, light, airy", h: "'Fraunces', Georgia, serif", b: "'Outfit', sans-serif", hw: 500, ls: "-.04em" },
+  { name: "Fraunces + Literata", note: "Serif body too: warm, bookish, very readable", h: "'Fraunces', Georgia, serif", b: "'Literata', Georgia, serif", hw: 500, ls: "-.04em" },
+  { name: "Young Serif + DM Sans", note: "Chunky friendly serif headlines", h: "'Young Serif', serif", b: "'DM Sans', sans-serif", hw: 400, ls: "-.02em" },
+  { name: "DM Serif Display + Figtree", note: "High-contrast display serif", h: "'DM Serif Display', serif", b: "'Figtree', sans-serif", hw: 400, ls: "-.02em" },
+  { name: "Newsreader + Instrument Sans", note: "Quiet, literary headlines", h: "'Newsreader', serif", b: "'Instrument Sans', sans-serif", hw: 500, ls: "-.03em" },
+  { name: "Instrument Serif + Plus Jakarta Sans", note: "Elegant condensed serif, modern body", h: "'Instrument Serif', serif", b: "'Plus Jakarta Sans', sans-serif", hw: 400, ls: "-.02em" }
+];
+
+let lang = "en";
+const favs = new Set(JSON.parse(localStorage.getItem("nosastra-fav-fonts") || "[]"));
+const grid = document.getElementById("grid");
+
+function render() {
+  const t = TEXT[lang];
+  grid.innerHTML = FONTS.map((f, i) => `
+    <article class="card ${favs.has(f.name) ? "is-fav" : ""}" style="font-family:${f.b}">
+      <div class="meta"><div><strong>${f.name}</strong><span>${f.note}</span></div>
+        <button data-i="${i}">${favs.has(f.name) ? "★ Favourite" : "☆ Favourite"}</button></div>
+      <div class="bar">
+        <a class="brand" style="font-family:${f.h};font-weight:${f.hw}"><i>✦</i><span>Nos <em>Astra</em></span></a>
+        <nav class="links"><a class="on">${t.nav[0]}</a><a>${t.nav[1]}</a></nav>
+      </div>
+      <div class="body">
+        <div>
+          <p class="eyebrow">${t.eyebrow}</p>
+          <h2 class="hero" style="font-family:${f.h};font-weight:${f.hw};letter-spacing:${f.ls}">${t.hero}</h2>
+          <p class="lede">${t.lede}</p>
+          <div class="btns"><a class="btn">${t.cta[0]}</a><a class="ghost">${t.cta[1]}</a></div>
+        </div>
+        <hr />
+        <div>
+          <h3 class="h2" style="font-family:${f.h};font-weight:${f.hw};letter-spacing:${f.ls}">${t.h2}</h3>
+          <div class="steps">${t.steps.map(s => `<div class="step"><b style="font-family:${f.h};font-weight:${Math.min(f.hw,500)}">${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div>
+        </div>
+        <hr />
+        <div class="proj">
+          <span class="tag">${t.tag}</span>
+          <h3 style="font-family:${f.h};font-weight:${f.hw};letter-spacing:${f.ls}">${t.proj}</h3>
+          <p>${t.projp}</p>
+        </div>
+        <div class="sample">${t.sample}</div>
+      </div>
+    </article>`).join("");
+}
+
+grid.addEventListener("click", e => {
+  const b = e.target.closest("button[data-i]");
+  if (!b) return;
+  const n = FONTS[b.dataset.i].name;
+  favs.has(n) ? favs.delete(n) : favs.add(n);
+  try { localStorage.setItem("nosastra-fav-fonts", JSON.stringify([...favs])); } catch {}
+  render();
+});
+for (const l of ["en", "hr"]) document.getElementById(l).addEventListener("click", () => {
+  lang = l;
+  document.getElementById("en").setAttribute("aria-pressed", l === "en");
+  document.getElementById("hr").setAttribute("aria-pressed", l === "hr");
+  render();
+});
+render();
+</script>
+</body>
+</html>
