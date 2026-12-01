@@ -71,3 +71,21 @@ The retired Start URLs `/start` and `/hr/start` permanently redirect to `/hr`;
 ## Deployment
 
 The site is deployed on Vercel. `npm run build` produces a static `dist/`.
+
+## Contact form spam protection
+
+The contact form uses Formspree form `xpqvovvv`, owned by the account registered
+with `hello@nosastra.co`. In Formspree, keep CAPTCHA (reCAPTCHA) and Formshield
+enabled, and the project's domain restriction set to `nosastra.co` (also allows
+`www.nosastra.co`).
+
+The form submits with a native browser POST so Formspree can show its hosted
+CAPTCHA before delivering the enquiry. Do not replace this with an AJAX success
+message unless a custom CAPTCHA is integrated and its token is enforced by
+Formspree. The hidden `_gotcha` honeypot is also checked by Formspree.
+
+Keep the site's referrer policy at `strict-origin-when-cross-origin` so the
+domain restriction can validate legitimate submissions. New enquiries still go
+to `hello@nosastra.co`. The direct email link is available if a visitor cannot
+complete verification. Review the Over Limit folder separately for genuine
+enquiries; reprocessing submissions sends their notification emails.

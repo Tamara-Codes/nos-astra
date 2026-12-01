@@ -113,7 +113,40 @@ function LanguageFlag({ hr }) {
 }
 
 function Header({ t, hr, path }) { return <header className="site-header"><div className="shell nav"><a className="brand" href={localPath("/", hr)} aria-label="Nos Astra home"><Brand /></a><nav className="nav-links" aria-label={hr ? "Glavna navigacija" : "Main navigation"}><a href={localPath("/", hr)} aria-current={path === "/" ? "page" : undefined}>{hr ? "Početna" : "Home"}</a><a href={localPath("/labs", hr)} aria-current={path === "/labs" ? "page" : undefined}>{hr ? "Laboratoriji" : "Labs"}</a><a className="language-link" href={localPath(path, !hr)} aria-label={t.languageLabel} title={hr ? "English" : "Hrvatski"}><LanguageFlag hr={hr} /></a><a className="contact-link hero-cta" href={`${localPath("/", hr)}#contact`}><span className="hero-cta-face">{t.nav[3]}</span></a></nav></div></header>; }
-function ContactForm({ t, hr }) { const [state, setState] = useState("idle"); async function submit(e) { e.preventDefault(); const form = e.currentTarget; setState("sending"); try { const response = await fetch("https://formspree.io/f/xpqvovvv", { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } }); if (!response.ok) throw new Error(); form.reset(); setState("sent"); } catch { setState("error"); } } return <form className="contact-form" onSubmit={submit}><input type="hidden" name="language" value={hr ? "Croatian" : "English"} /><div className="form-field"><label htmlFor="name">{t.contact[4]} <span aria-hidden="true">*</span></label><input id="name" name="name" autoComplete="name" required /></div><div className="form-field"><label htmlFor="email">{t.contact[5]} <span aria-hidden="true">*</span></label><input id="email" name="email" type="email" autoComplete="email" required /></div><div className="form-field form-field-wide"><label htmlFor="company">{t.contact[6]}</label><input id="company" name="company" autoComplete="organization" /></div><div className="form-field form-field-wide"><label htmlFor="message">{t.contact[8]} <span aria-hidden="true">*</span></label><textarea id="message" name="message" required /></div><button className="button" type="submit" disabled={state === "sending"}>{state === "sending" ? t.contact[10] : t.contact[11]}</button><p className={`form-status${state === "error" ? " is-error" : ""}`} aria-live="polite">{state === "sent" ? t.contact[12] : state === "error" ? t.contact[13] : ""}</p></form>; }
+function ContactForm({ t, hr }) {
+  // Use a browser POST so Formspree can complete its hosted CAPTCHA before
+  // delivering the enquiry. AJAX without a custom CAPTCHA token cannot do this.
+  return (
+    <form className="contact-form" action="https://formspree.io/f/xpqvovvv" method="POST" acceptCharset="UTF-8" aria-describedby="contact-verification-note">
+      <input type="hidden" name="language" value={hr ? "Croatian" : "English"} />
+      <div className="form-honeypot" aria-hidden="true">
+        <label htmlFor="contact-website">Leave this field empty</label>
+        <input id="contact-website" type="text" name="_gotcha" tabIndex={-1} autoComplete="off" />
+      </div>
+      <div className="form-field">
+        <label htmlFor="name">{t.contact[4]} <span aria-hidden="true">*</span></label>
+        <input id="name" name="name" autoComplete="name" required />
+      </div>
+      <div className="form-field">
+        <label htmlFor="email">{t.contact[5]} <span aria-hidden="true">*</span></label>
+        <input id="email" name="email" type="email" autoComplete="email" required />
+      </div>
+      <div className="form-field form-field-wide">
+        <label htmlFor="company">{t.contact[6]}</label>
+        <input id="company" name="company" autoComplete="organization" />
+      </div>
+      <div className="form-field form-field-wide">
+        <label htmlFor="message">{t.contact[8]} <span aria-hidden="true">*</span></label>
+        <textarea id="message" name="message" required />
+      </div>
+      <button className="button" type="submit">{t.contact[11]}</button>
+      <p className="form-status" id="contact-verification-note">
+        {hr ? "Prije slanja upita slijedi kratka provjera protiv neželjene pošte. Možete nam se javiti i na " : "A quick spam check follows before your enquiry is sent. You can also email "}
+        <a href="mailto:hello@nosastra.co">hello@nosastra.co</a>.
+      </p>
+    </form>
+  );
+}
 function ProjectCard({ project, t, hr, large = false }) { const [label, title, copy, kind] = project; const welcome = kind === "product"; return <article className={`project-card ${large ? "project-card-large " : ""}${welcome ? "is-product" : ""}`}><div className="project-visual"><span>{welcome ? "Welcome Book" : hr ? "Pregled projekta" : "Project preview"}</span></div><div className="project-content"><p className="kicker">{label}</p><h3>{title}</h3><p>{copy}</p>{welcome ? <a className="text-link" href="https://welcomebook.eu" target="_blank" rel="noreferrer">{hr ? "Istražite Welcome Book →" : "Explore Welcome Book →"}</a> : null}</div></article>; }
 function ServiceCard({ service, t, hr, full = false }) { const [name, title, copy, cta, items] = service; return <article className={`service-card${full ? " service-card-full" : ""}`}><p className="kicker">{name}</p><h2>{title}</h2><p>{copy}</p>{full && <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>}<a className="text-link" href={`${localPath("/", hr)}#contact`}>{full ? (hr ? (name === t.services[0][0] ? "Razgovarajmo o web-stranici →" : name === t.services[1][0] ? "Recite mi što ne funkcionira →" : "Istražite AI ideju →") : (name === "Websites" ? "Talk about a website →" : name === "Custom business software" ? "Tell me what's not working →" : "Explore an AI idea →")) : cta}</a></article>; }
 function Proof({ t }) { return <section className="proof-section"><div className="shell"><div className="section-intro"><p className="kicker">{t.proof[0]}</p><h2>{t.proof[1]}</h2><p className="section-copy">{t.proof[2]}</p></div><div className="proof-list">{t.proof.slice(3).map((item) => <span key={item}>{item}</span>)}</div></div></section>; }
