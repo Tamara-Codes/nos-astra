@@ -1,37 +1,35 @@
 # Nos Astra
 
-> Nos Astra is a small, independent software and AI studio in Njivice, Croatia. It helps lab teams use AI and automation, runs practical AI workshops, and builds websites and business tools for small businesses.
+> Nos Astra is an independent software and AI studio in Njivice, Croatia. It builds custom software, integrates AI into business workflows, and provides practical AI workshops and training.
 
 Founder: Tamara Martinovic, PhD — https://tamara.rocks
 Contact: hello@nosastra.co
 
 ## Pages
 
-- [Home](https://www.nosastra.co/): the studio and its three areas of work.
-- [AI for labs](https://www.nosastra.co/labs): AI training for scientists, automations for lab data, literature and reports, and small custom tools for lab and life-science teams (pharma, biotech, CROs, testing and QC labs). Starts with a free 20-minute Lab AI Check.
+- [Home](https://www.nosastra.co/): custom software, AI workflow integration, and AI workshops and training.
 - [Privacy policy](https://www.nosastra.co/privacy.html)
 
-## AI for labs
+## Custom software
 
-Tamara spent about 15 years in biomedical research before she started coding at 35. She now builds AI and automation for lab teams. Typical work: turning instrument exports into cleaned values in a report template, extracting literature tables from PDFs with a page reference for every value, and small internal tools. Privacy approach: much lab automation needs no AI and runs on the lab's own systems; sensitive parts are removed before AI reads anything; business plans with clear data terms rather than free chatbots; a local model for really sensitive work.
+Websites, web applications, internal business tools, client portals and dashboards tailored to how a business works. Websites and business tools for small businesses are part of this offer.
 
-Book a free Lab AI Check: https://calendly.com/tamara-nosastra/lab-ai-check
+## AI workflow integration
+
+Practical AI integrations for existing business processes: document handling, information search, report preparation and connecting tools. Nos Astra helps choose useful applications of AI, implements the solution and shows clients how to use it.
 
 ## AI workshops and training
 
-Practical AI workshops for teens and adults run through Tamara's academy: https://www.thessia.academy
+Hands-on AI workshops and training for individuals and teams, tailored to their experience and goals. Enquire directly at hello@nosastra.co or through the website contact form.
 
-## Websites and business tools
+## Working together
 
-Websites, custom business tools and automations for small businesses.
-
-## Notes
-
-Clients work directly with Tamara from the first conversation through to the finished product. Nos Astra starts with the problem and builds the smallest useful solution.
+Clients work directly with Tamara from the first conversation through delivery. The process covers a conversation, a scoped proposal, implementation or training, and practical use.
 
 ## Hrvatski
 
-Nos Astra je mali, neovisni softverski i AI studio u Hrvatskoj. Pomaže laboratorijskim timovima uvesti AI i automatizaciju, održava praktične AI radionice te izrađuje web stranice i poslovne alate za mala poduzeća.
+Nos Astra je neovisni softverski i AI studio u Hrvatskoj. Izrađuje softver po mjeri, uvodi AI u poslovne procese te održava praktične AI radionice i edukacije za pojedince i timove. Web-stranice i poslovni alati za mala poduzeća dio su ponude softvera po mjeri.
 
 - Početna: https://www.nosastra.co/hr
-- AI za laboratorije: https://www.nosastra.co/hr/labs
+- Pravila privatnosti: https://www.nosastra.co/hr/privacy.html
+- Kontakt: hello@nosastra.co

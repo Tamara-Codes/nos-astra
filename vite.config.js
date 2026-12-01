@@ -8,15 +8,9 @@ import react from "@vitejs/plugin-react";
 // Vercel serves these files before the SPA rewrite. Keep the copy in step with src/main.jsx.
 const SITE = "https://www.nosastra.co";
 const SHARE_PAGES = [
-  { path: "/labs", lang: "en", locale: "en_GB", image: "og-labs.jpg", alternates: ["/labs", "/hr/labs"],
-    title: "AI for labs — Nos Astra", imageAlt: "AI and automation for lab teams, with an illustrated 96-well plate",
-    description: "AI training, automations for lab data, literature and reports, and small custom tools for lab and life-science teams. Book a free 20-minute Lab AI Check." },
-  { path: "/hr/labs", lang: "hr", locale: "hr_HR", image: "og-labs-hr.jpg", alternates: ["/labs", "/hr/labs"],
-    title: "AI za laboratorije — Nos Astra", imageAlt: "AI i automatizacija za laboratorijske timove, uz ilustraciju mikrotitarske pločice",
-    description: "AI edukacija, automatizacija laboratorijskih podataka, literature i izvještaja te mali prilagođeni alati za laboratorijske timove. Rezervirajte besplatnu Lab AI provjeru od 20 minuta." },
-  { path: "/hr", lang: "hr", locale: "hr_HR", image: "og-home-hr.jpg", alternates: ["/", "/hr"],
-    title: "Nos Astra: softverski i AI studio", imageAlt: "Nos Astra: praktičan softver i AI za stvaran posao",
-    description: "Nos Astra je softverski i AI studio u Hrvatskoj: AI i automatizacija za laboratorijske timove, praktične AI radionice te web stranice i alati za mala poduzeća." },
+  { path: "/hr", lang: "hr", locale: "hr_HR", image: "nos-astra-hero-desktop-v5.png", alternates: ["/", "/hr"],
+    title: "Nos Astra: softverski i AI studio", imageAlt: "Nos Astra: softver po mjeri, AI integracije i AI edukacije",
+    description: "Softver po mjeri, integracija AI-ja u poslovne procese te praktične AI radionice i edukacije. Nos Astra izrađuje web-stranice, aplikacije i poslovne alate u Hrvatskoj." },
 ];
 const escapeHtml = (text) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 

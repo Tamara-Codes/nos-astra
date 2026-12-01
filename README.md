@@ -2,9 +2,10 @@
 
 Website for **Nos Astra**, a small software and AI studio in Croatia: [nosastra.co](https://www.nosastra.co).
 
-The site has three audiences: lab teams (`/labs`), AI workshops (which link out to
-[thessia.academy](https://www.thessia.academy)), and small businesses (the homepage
-services). Every page exists in English and Croatian.
+The homepage presents three services: custom software (including websites and
+business tools), AI integration into workflows, and AI workshops and training.
+Enquiries for all three go directly through the contact form or email. The site
+is available in English and Croatian.
 
 ## Stack
 
@@ -48,8 +49,7 @@ Routing is done by hand in `App()` in `src/main.jsx`, based on `window.location.
 
 | English          | Croatian            | Page                                         |
 | ---------------- | ------------------- | -------------------------------------------- |
-| `/`              | `/hr`               | Homepage: the studio and its three audiences |
-| `/labs`          | `/hr/labs`          | AI for labs                                  |
+| `/`              | `/hr`               | Homepage: the studio and its three services |
 | `/privacy.html`  | `/hr/privacy.html`  | Privacy policy                               |
 
 Use the `localPath(path, hr)` helper to
@@ -57,6 +57,8 @@ build language-aware links. The language flag in the header switches to the same
 the other language.
 
 `/signal` and `/hr/signal` (a retired product) permanently redirect to `/` and `/hr`.
+The retired Labs URLs `/labs` and `/hr/labs` permanently redirect to `/` and `/hr`,
+including trailing-slash variants.
 The retired Start URLs `/start` and `/hr/start` permanently redirect to `/hr`;
 `/en/start` redirects to `/`.
 
