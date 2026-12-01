@@ -269,9 +269,11 @@
       .business-details { position: relative; margin: 0; font-size: inherit; }
       .business-details summary { cursor: pointer; color: var(--muted); list-style: none; }
       .business-details summary::-webkit-details-marker { display: none; }
+      .business-details summary::after { content: "+"; display: inline-block; margin-left: 6px; color: var(--olive); }
+      .business-details[open] summary::after { content: "−"; }
       .business-details summary:hover, .business-details[open] summary { color: var(--paper); }
       .business-details summary:focus-visible { outline: 2px solid var(--olive); outline-offset: 4px; }
-      .business-details dl { width: 100%; margin: 20px 0 0; padding: 24px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); text-align: left; overflow-wrap: anywhere; }
+      .business-details dl { position: absolute; z-index: 20; right: 0; bottom: calc(100% + 16px); width: min(440px, calc(100vw - 48px)); max-height: min(65vh, 560px); overflow-y: auto; margin: 0; padding: 24px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); box-shadow: 0 12px 40px rgba(0, 0, 0, .35); font-size: 14px; text-align: left; overflow-wrap: anywhere; }
       .business-details dt:first-child { margin-top: 0; }
       .business-details dt { margin-top: 16px; color: var(--olive); font-weight: 700; }
       .business-details dd { margin: 5px 0 0; color: var(--muted); line-height: 1.6; }
@@ -360,7 +362,7 @@
       .footer-nav a:hover { color: var(--olive-light); }
       .footer-legal { grid-column: 2; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 10px 20px; font-size: 11px; }
       .footer-legal p { margin: 0; }
-      .footer-legal-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px 18px; }
+      .footer-legal-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px 18px; font-size: 13px; }
       .footer-legal-links a { transition: color .2s ease; }
       .footer-legal-links a:hover { color: var(--paper); }
       .site-footer a:focus-visible { outline: 2px solid var(--olive-light); outline-offset: 3px; }
@@ -453,7 +455,7 @@
         .footer-legal-links { justify-content: flex-start; }
         .footer-nav { justify-content: flex-start; gap: 16px 24px; }
         .footer-legal { margin-top: 0; }
-        .business-details dl { right: auto; left: 0; }
+        .business-details dl { position: fixed; right: 16px; bottom: 72px; left: 16px; width: auto; max-height: calc(100dvh - 160px); }
       }
       @media (hover: hover) and (pointer: fine) {
         body { cursor: url('/cursor-olive.svg?v=3') 6 5, auto; }
@@ -558,10 +560,7 @@
       .audience-tag span { color: var(--muted); }
       .audience-card h3 { color: var(--paper); font-size: clamp(26px, 2.6vw, 34px); line-height: 1.04; }
       .audience-card > p:not(.audience-tag) { margin: 18px 0 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
-      .audience-links { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: auto; padding-top: 28px; }
-      .audience-links a { color: var(--olive); font-size: 15px; font-weight: 700; }
-      .audience-links a:hover { color: var(--olive-light); }
-      .audience-links a:focus-visible, .studio-service-body .text-link:focus-visible { outline: 2px solid var(--olive-light); outline-offset: 4px; }
+      .studio-service-body .text-link:focus-visible { outline: 2px solid var(--olive-light); outline-offset: 4px; }
       .studio-service-body { min-width: 0; }
       .studio-service-body .text-link { margin-top: 16px; }
 
@@ -584,9 +583,9 @@
       <main>
         <section class="fallback-hero"><div class="shell"><p class="kicker">Software &amp; AI Studio</p><h1>Custom software. Practical AI.</h1><p class="hero-copy">We build the software your business needs, bring AI into everyday workflows, and teach you and your team how to use it.</p><p><a href="/hr">Hrvatski</a></p></div></section>
         <section class="audience-doors"><div class="shell"><div class="section-intro"><p class="kicker">What we do</p><h2>Three ways to work with Nos Astra.</h2></div><div class="audience-grid">
-          <article class="audience-card"><p class="audience-tag"><span>01</span>Build</p><h3>Custom software</h3><p>Websites, web applications and business tools built around how your business works.</p><div class="audience-links"><a href="mailto:hello@nosastra.co">Get in touch</a></div></article>
-          <article class="audience-card"><p class="audience-tag"><span>02</span>Integrate</p><h3>AI in your workflows</h3><p>Practical AI integrations that connect your tools, handle information and reduce repetitive work.</p><div class="audience-links"><a href="mailto:hello@nosastra.co">Get in touch</a></div></article>
-          <article class="audience-card"><p class="audience-tag"><span>03</span>Learn</p><h3>AI workshops and training</h3><p>Hands-on AI workshops and training for individuals and teams, using examples relevant to your work.</p><div class="audience-links"><a href="mailto:hello@nosastra.co">Get in touch</a></div></article>
+          <article class="audience-card"><p class="audience-tag"><span>01</span>Build</p><h3>Custom software</h3><p>Websites, web applications and business tools built around how your business works.</p></article>
+          <article class="audience-card"><p class="audience-tag"><span>02</span>Integrate</p><h3>AI in your workflows</h3><p>Practical AI integrations that connect your tools, handle information and reduce repetitive work.</p></article>
+          <article class="audience-card"><p class="audience-tag"><span>03</span>Learn</p><h3>AI workshops and training</h3><p>Hands-on AI workshops and training for individuals and teams, using examples relevant to your work.</p></article>
         </div></div></section>
         <section class="final-cta"><div class="shell contact"><p class="kicker">Get in touch</p><h2>Let’s talk about what you need.</h2><p>Tell us about the software you need, a workflow you’d like to improve or the AI skills you want to build.</p><p>Email <a href="mailto:hello@nosastra.co">hello@nosastra.co</a>.</p></div></section>
       </main>

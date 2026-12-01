@@ -32,35 +32,17 @@ const content = {
         [
           "Build",
           "Custom software",
-          "Websites, web applications and business tools built around how your business works.",
-          [
-            [
-              "Explore custom software",
-              "#custom-software"
-            ]
-          ]
+          "Websites, web applications and business tools built around how your business works."
         ],
         [
           "Integrate",
           "AI in your workflows",
-          "Practical AI integrations that connect your tools, handle information and reduce repetitive work.",
-          [
-            [
-              "Explore AI integration",
-              "#ai-workflows"
-            ]
-          ]
+          "Practical AI integrations that connect your tools, handle information and reduce repetitive work."
         ],
         [
           "Learn",
           "AI workshops and training",
-          "Hands-on AI workshops and training for individuals and teams, using examples relevant to your work.",
-          [
-            [
-              "Explore AI training",
-              "#ai-training"
-            ]
-          ]
+          "Hands-on AI workshops and training for individuals and teams, using examples relevant to your work."
         ]
       ]
     },
@@ -157,35 +139,17 @@ const content = {
         [
           "Izrada",
           "Softver po mjeri",
-          "Web-stranice, web-aplikacije i poslovni alati prilagođeni načinu na koji Vaše poslovanje funkcionira.",
-          [
-            [
-              "Istražite softver po mjeri",
-              "#custom-software"
-            ]
-          ]
+          "Web-stranice, web-aplikacije i poslovni alati prilagođeni načinu na koji Vaše poslovanje funkcionira."
         ],
         [
           "Integracija",
           "AI u Vašim procesima",
-          "Praktične AI integracije koje povezuju Vaše alate, obrađuju informacije i smanjuju ponavljajući rad.",
-          [
-            [
-              "Istražite AI integracije",
-              "#ai-workflows"
-            ]
-          ]
+          "Praktične AI integracije koje povezuju Vaše alate, obrađuju informacije i smanjuju ponavljajući rad."
         ],
         [
           "Edukacija",
           "AI radionice i edukacije",
-          "Praktične AI radionice i edukacije za pojedince i timove, uz primjere relevantne za Vaš rad.",
-          [
-            [
-              "Istražite AI edukacije",
-              "#ai-training"
-            ]
-          ]
+          "Praktične AI radionice i edukacije za pojedince i timove, uz primjere relevantne za Vaš rad."
         ]
       ]
     },
@@ -272,12 +236,9 @@ function LanguageFlag({ hr }) {
 function Header({ t, hr }) {
   return <header className="site-header"><div className="shell nav">
     <a className="brand" href={localPath("/", hr)} aria-label="Nos Astra home"><Brand /></a>
-    <nav className="nav-links" aria-label={hr ? "Glavna navigacija" : "Main navigation"}>
-      <a href={localPath("/", hr)} aria-current="page">{t.nav[0]}</a>
-      <a href="#studio-services">{t.nav[1]}</a>
+    <div className="nav-links">
       <a className="language-link" href={localPath("/", !hr)} aria-label={t.languageLabel} title={hr ? "English" : "Hrvatski"}><LanguageFlag hr={hr} /></a>
-      <a className="contact-link hero-cta" href="#contact"><span className="hero-cta-face">{t.nav[2]}</span></a>
-    </nav>
+    </div>
   </div></header>;
 }
 
@@ -316,16 +277,13 @@ function ContactForm({ t, hr }) {
   );
 }
 
-function externalLinkProps(href) { return /^https?:/.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {}; }
-
-function AudienceDoors({ t, hr }) {
+function AudienceDoors({ t }) {
   const d = t.doors;
   return <section className="audience-doors"><div className="shell">
     <div className="section-intro"><p className="kicker">{d.kicker}</p><h2>{d.title}</h2></div>
-    <div className="audience-grid">{d.items.map(([tag, title, copy, links], index) => <article className="audience-card" key={title}>
+    <div className="audience-grid">{d.items.map(([tag, title, copy], index) => <article className="audience-card" key={title}>
       <p className="audience-tag"><span>0{index + 1}</span>{tag}</p>
       <h3>{title}</h3><p>{copy}</p>
-      <div className="audience-links">{links.map(([label, href]) => { const url = href.startsWith("/") ? localPath(href, hr) : href; return <a key={label} href={url} {...externalLinkProps(url)}>{label}</a>; })}</div>
     </article>)}</div>
   </div></section>;
 }
