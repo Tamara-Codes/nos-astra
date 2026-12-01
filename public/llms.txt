@@ -8,6 +8,7 @@ Contact: hello@nosastra.co
 ## Pages
 
 - [Home](https://www.nosastra.co/): custom software, AI workflow integration, and AI workshops and training.
+- [Work](https://www.nosastra.co/work): client projects and products designed and built by Nos Astra.
 - [Privacy policy](https://www.nosastra.co/privacy.html)
 
 ## Custom software
@@ -22,6 +23,12 @@ Practical AI integrations for existing business processes: document handling, in
 
 Hands-on AI workshops and training for individuals and teams, tailored to their experience and goals. Enquire directly at hello@nosastra.co or through the website contact form.
 
+## Work built by Nos Astra
+
+Client projects include the Ehi Babić construction diary, Concept One's website and custom offer system, and Studio KERRI Design's visual catalogue website. Nos Astra products include Welcome Book, a multilingual QR guest guide for holiday rentals, and the Advent Calendar, a branded webshop calendar with daily offers and cart discounts.
+
+The Work page includes screenshots and a scrolling client/collaborator reference strip. The Croatian version is at https://www.nosastra.co/hr/work.
+
 ## Working together
 
 Clients work directly with Tamara from the first conversation through delivery. The process covers a conversation, a scoped proposal, implementation or training, and practical use.
@@ -31,5 +38,6 @@ Clients work directly with Tamara from the first conversation through delivery. 
 Nos Astra je neovisni softverski i AI studio u Hrvatskoj. Izrađuje softver po mjeri, uvodi AI u poslovne procese te održava praktične AI radionice i edukacije za pojedince i timove. Web-stranice i poslovni alati za mala poduzeća dio su ponude softvera po mjeri.
 
 - Početna: https://www.nosastra.co/hr
+- Radovi: https://www.nosastra.co/hr/work
 - Pravila privatnosti: https://www.nosastra.co/hr/privacy.html
 - Kontakt: hello@nosastra.co

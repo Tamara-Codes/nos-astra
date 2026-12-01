@@ -37,7 +37,9 @@ npm run dev      # http://localhost:5173
 index.html              Page shell, meta tags, all global CSS, and a <noscript> copy of the homepage
 privacy.html            English privacy policy (built as a second Vite entry)
 public/hr/privacy.html  Croatian privacy policy (static)
-src/main.jsx            The whole React app: routing, all copy (`content.en` / `content.hr`), all components
+src/main.jsx            Homepage, shared header/footer and routing
+src/WorkPage.jsx        Work page and scrolling collaborator strip
+src/work-data.js        Bilingual project descriptions, references and Work-page fallback
 public/                 Images, flags, fonts, sitemap.xml, llms.txt, robots.txt
 vercel.json             Redirects for retired URLs, and the SPA rewrite to index.html
 ```
@@ -50,6 +52,7 @@ Routing is done by hand in `App()` in `src/main.jsx`, based on `window.location.
 | English          | Croatian            | Page                                         |
 | ---------------- | ------------------- | -------------------------------------------- |
 | `/`              | `/hr`               | Homepage: the studio and its three services |
+| `/work`          | `/hr/work`          | Client projects and products built by Nos Astra |
 | `/privacy.html`  | `/hr/privacy.html`  | Privacy policy                               |
 
 Use the `localPath(path, hr)` helper to
@@ -68,6 +71,8 @@ The retired Start URLs `/start` and `/hr/start` permanently redirect to `/hr`;
   The Croatian copy uses the formal "Vi".
 - Page titles and meta descriptions are set per path in the first `useEffect` in `App()`.
 - When the homepage changes, update the `<noscript>` copy in `index.html` too.
+- Work-page copy and its no-JavaScript version share `src/work-data.js`.
+- The homepage's secondary hero link opens Work; the header keeps only the logo and language flag.
 - When a page is added, add it to `public/sitemap.xml` and `public/llms.txt`.
 
 ## Deployment

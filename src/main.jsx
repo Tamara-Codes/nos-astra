@@ -6,6 +6,9 @@ import { Analytics } from "@vercel/analytics/react";
 
 import { SpeedInsights } from "@vercel/speed-insights/react";
 
+import { WorkPage } from "./WorkPage.jsx";
+import { workContent } from "./work-data.js";
+
 
 
 const content = {
@@ -23,7 +26,7 @@ const content = {
       "Custom software. Practical AI.",
       "We build the software your business needs, bring AI into everyday workflows, and teach you and your team how to use it.",
       "Get in touch",
-      "Explore services"
+      "See our work"
     ],
     "doors": {
       "kicker": "What we do",
@@ -130,7 +133,7 @@ const content = {
       "Softver po mjeri. AI u praksi.",
       "Izrađujemo softver koji Vašem poslovanju treba, uvodimo AI u svakodnevne procese i učimo Vas i Vaš tim kako ga koristiti.",
       "Javite nam se",
-      "Istražite usluge"
+      "Pogledajte radove"
     ],
     "doors": {
       "kicker": "Čime se bavimo",
@@ -233,11 +236,11 @@ function LanguageFlag({ hr }) {
   return <img className={`language-flag ${hr ? "flag-gb" : "flag-hr"}`} src={hr ? "/flags/gb.svg" : "/flags/hr.svg"} width="34" height={hr ? "20" : "17"} alt="" />;
 }
 
-function Header({ t, hr }) {
+function Header({ t, hr, path = "/" }) {
   return <header className="site-header"><div className="shell nav">
     <a className="brand" href={localPath("/", hr)} aria-label="Nos Astra home"><Brand /></a>
     <div className="nav-links">
-      <a className="language-link" href={localPath("/", !hr)} aria-label={t.languageLabel} title={hr ? "English" : "Hrvatski"}><LanguageFlag hr={hr} /></a>
+      <a className="language-link" href={localPath(path, !hr)} aria-label={t.languageLabel} title={hr ? "English" : "Hrvatski"}><LanguageFlag hr={hr} /></a>
     </div>
   </div></header>;
 }
@@ -310,31 +313,35 @@ function FinalCta({ t, hr }) {
   </div></div></section>;
 }
 
-function Home({ t, hr }) { return <main id="top"><section className="hero"><div className="hero-content"><div><p className="kicker">{t.hero[0]}</p><h1>{t.hero[1]}</h1><p className="hero-copy">{t.hero[2]}</p><div className="hero-actions"><a className="hero-cta" href="#contact"><span className="hero-cta-face">{t.hero[3]}</span></a><a className="hero-secondary" href="#studio-services">{t.hero[4]}</a></div></div></div><div className="hero-image"><picture><source media="(max-width: 800px)" srcSet="/nos-astra-hero-mobile-v1.webp" type="image/webp" /><source srcSet="/nos-astra-hero-desktop-v5.webp" type="image/webp" /><img src="/nos-astra-hero-desktop-v5.png" width="1672" height="941" fetchPriority="high" alt={hr ? "Apstraktna zvjezdana skulptura u maslinastim i grafitnim tonovima" : "Abstract olive and graphite star sculpture"} /></picture></div></section><AudienceDoors t={t} hr={hr} /><div id="studio-services"><Services t={t} /></div><HowWeWork t={t} /><FinalCta t={t} hr={hr} /></main>; }
+function Home({ t, hr }) { return <main id="top"><section className="hero"><div className="hero-content"><div><p className="kicker">{t.hero[0]}</p><h1>{t.hero[1]}</h1><p className="hero-copy">{t.hero[2]}</p><div className="hero-actions"><a className="hero-cta" href="#contact"><span className="hero-cta-face">{t.hero[3]}</span></a><a className="hero-secondary" href={localPath("/work", hr)}>{t.hero[4]}</a></div></div></div><div className="hero-image"><picture><source media="(max-width: 800px)" srcSet="/nos-astra-hero-mobile-v1.webp" type="image/webp" /><source srcSet="/nos-astra-hero-desktop-v5.webp" type="image/webp" /><img src="/nos-astra-hero-desktop-v5.png" width="1672" height="941" fetchPriority="high" alt={hr ? "Apstraktna zvjezdana skulptura u maslinastim i grafitnim tonovima" : "Abstract olive and graphite star sculpture"} /></picture></div></section><AudienceDoors t={t} hr={hr} /><div id="studio-services"><Services t={t} /></div><HowWeWork t={t} /><FinalCta t={t} hr={hr} /></main>; }
 
 function Footer({ t, hr }) { const contactEmail = "hello@nosastra.co"; return <footer className="site-footer"><div className="shell"><div className="footer-main"><div className="footer-brand"><a className="brand" href={localPath("/", hr)} aria-label="Nos Astra home"><Brand /></a><p className="footer-tagline">Software &amp; AI Studio</p></div><nav className="footer-nav" aria-label={hr ? "Navigacija u podnožju" : "Footer navigation"}><a href={`mailto:${contactEmail}`}>{contactEmail} ↗</a></nav><div className="footer-legal"><p>© {new Date().getFullYear()} Nos Astra.</p><div className="footer-legal-links"><a href={hr ? "/hr/privacy.html" : "/privacy.html"}>{t.footer[4]}</a><details className="business-details"><summary>{hr ? "Podaci o poslovanju" : "Legal information"}</summary><dl><dt>{hr ? "Registrirani naziv" : "Registered business name"}</dt><dd>Nos Astra, obrt za računalno programiranje i savjetovanje, vl. Tamara Martinović, Njivice, Cvjetni trg 3</dd><dt>{hr ? "Vlasnica" : "Owner"}</dt><dd>Tamara Martinović</dd><dt>{hr ? "Sjedište" : "Registered address"}</dt><dd>Cvjetni trg 3, Njivice, {hr ? "Hrvatska" : "Croatia"}</dd><dt>OIB</dt><dd>23795034700</dd><dt>{hr ? "Matični broj obrta" : "Craft registration number"}</dt><dd>99335433</dd><dt>{hr ? "Registar" : "Register"}</dt><dd>{hr ? "Obrtni registar Republike Hrvatske" : "Croatian Craft Register"}</dd><dt>{hr ? "Datum upisa" : "Registration date"}</dt><dd>15.07.2026.</dd><dt>Email</dt><dd><a href="mailto:hello@nosastra.co">hello@nosastra.co</a></dd></dl></details></div></div></div></div></footer>; }
 
 function App() {
-  const hr = /^\/hr(?:\/|$)/.test(window.location.pathname);
+  const rawPath = window.location.pathname.replace(/\/$/, "") || "/";
+  const hr = /^\/hr(?:\/|$)/.test(rawPath);
+  const path = (hr ? rawPath.replace(/^\/hr/, "") : rawPath) === "/work" ? "/work" : "/";
   const t = content[hr ? "hr" : "en"];
+  const metadata = path === "/work" ? workContent[hr ? "hr" : "en"] : t;
   useEffect(() => {
-    const url = "https://www.nosastra.co" + localPath("/", hr);
+    const url = "https://www.nosastra.co" + localPath(path, hr);
     document.documentElement.lang = hr ? "hr" : "en";
     document.documentElement.dir = "ltr";
-    document.title = t.title;
-    for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) document.querySelector(selector)?.setAttribute("content", t.description);
-    document.querySelector('meta[property="og:title"]')?.setAttribute("content", t.title);
-    document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", t.title);
+    document.title = metadata.title;
+    for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) document.querySelector(selector)?.setAttribute("content", metadata.description);
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", metadata.title);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", metadata.title);
     document.querySelector('meta[property="og:locale"]')?.setAttribute("content", hr ? "hr_HR" : "en_GB");
     document.querySelector('link[rel="canonical"]')?.setAttribute("href", url);
     document.querySelector('meta[property="og:url"]')?.setAttribute("content", url);
-  }, [hr, t]);
+    for (const [language, route] of [["en", localPath(path, false)], ["hr", localPath(path, true)], ["x-default", localPath(path, false)]]) document.querySelector(`link[rel="alternate"][hreflang="${language}"]`)?.setAttribute("href", "https://www.nosastra.co" + route);
+  }, [hr, path, metadata]);
   useEffect(() => {
     const header = document.querySelector("#root .site-header");
     const onScroll = () => header?.classList.toggle("is-scrolled", window.scrollY > 24);
     addEventListener("scroll", onScroll, { passive: true }); onScroll();
     return () => removeEventListener("scroll", onScroll);
   }, []);
-  return <><Header t={t} hr={hr} /><Home t={t} hr={hr} /><Footer t={t} hr={hr} /><Analytics /><SpeedInsights /></>;
+  return <><Header t={t} hr={hr} path={path} />{path === "/work" ? <WorkPage hr={hr} /> : <Home t={t} hr={hr} />}<Footer t={t} hr={hr} /><Analytics /><SpeedInsights /></>;
 }
 createRoot(document.getElementById("root")).render(<App />);

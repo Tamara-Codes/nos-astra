@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { workContent, workFallback } from "./src/work-data.js";
 
 // Link previews (X, LinkedIn, Slack, WhatsApp) read the HTML without running JavaScript,
 // so every route would otherwise show the homepage card. After the build this writes a copy
@@ -8,6 +9,10 @@ import react from "@vitejs/plugin-react";
 // Vercel serves these files before the SPA rewrite. Keep the copy in step with src/main.jsx.
 const SITE = "https://www.nosastra.co";
 const SHARE_PAGES = [
+  { path: "/work", lang: "en", locale: "en_GB", image: "nos-astra-hero-desktop-v5.png", alternates: ["/work", "/hr/work"],
+    title: workContent.en.title, description: workContent.en.description, imageAlt: "Projects built by Nos Astra", fallback: workFallback("en") },
+  { path: "/hr/work", lang: "hr", locale: "hr_HR", image: "nos-astra-hero-desktop-v5.png", alternates: ["/work", "/hr/work"],
+    title: workContent.hr.title, description: workContent.hr.description, imageAlt: "Projekti izrađeni u Nos Astri", fallback: workFallback("hr") },
   { path: "/hr", lang: "hr", locale: "hr_HR", image: "nos-astra-hero-desktop-v5.png", alternates: ["/", "/hr"],
     title: "Nos Astra: softverski i AI studio", imageAlt: "Nos Astra: softver po mjeri, AI integracije i AI edukacije",
     description: "Softver po mjeri, integracija AI-ja u poslovne procese te praktične AI radionice i edukacije. Nos Astra izrađuje web-stranice, aplikacije i poslovne alate u Hrvatskoj." },
@@ -43,6 +48,7 @@ function sharePages() {
         set(/(<meta name="twitter:title" content=")[^"]*(")/, page.title);
         set(/(<meta name="twitter:description" content=")[^"]*(")/, page.description);
         set(/(<meta name="twitter:image" content=")[^"]*(")/, `${SITE}/${page.image}`);
+        if (page.fallback) html = html.replace(/<noscript>[\s\S]*?<\/noscript>/, page.fallback);
         mkdirSync(`dist${page.path}`, { recursive: true });
         writeFileSync(`dist${page.path}/index.html`, html);
       }
