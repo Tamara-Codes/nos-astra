@@ -12,7 +12,7 @@ const links = `<a href="/">Home</a><a href="/#offers">Offers</a><a href="/resour
 
 const thumbnail = (g) => g.options
   ? `<div class="story-tiles">${g.options.map((o) => `<span${o.tag ? ' class="is-marked"' : ""}>${escape(o.name)}</span>`).join("")}</div>`
-  : `<span class="word">VPS</span>`;
+  : `<span class="word">${escape(g.word)}</span>`;
 
 const card = (g) => `<li><a class="card" href="/resources/${g.slug}/">
   <div class="card-thumb" aria-hidden="true">${thumbnail(g)}</div>

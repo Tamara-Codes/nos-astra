@@ -37,6 +37,7 @@ export const guides = [
     slug: "what-is-a-vps",
     title: "What is a VPS and why would your AI agent need one?",
     heading: "What is a VPS and why would your AI agent need one?",
+    word: "VPS",
     summary: "A computer that stays switched on when you close your laptop, go on holiday or fall asleep.",
     body: [
       { p: "Imagine having a computer that stays switched on even when you close your laptop, go on holiday or fall asleep." },
@@ -65,6 +66,43 @@ export const guides = [
       { p: "If you want an AI assistant that you interact with occasionally, a managed cloud service might be perfectly sufficient." },
       { p: "But if you want to build a system that continuously monitors information, reacts to events and executes custom business workflows, a self-hosted agent on a VPS is an option worth exploring." },
       { p: "At Nos Astra, we help you choose, configure and operate an AI agent system suited to your business — on infrastructure you control." }
+    ]
+  },
+  {
+    slug: "choosing-an-ai-agent-system",
+    title: "Choosing the right AI agent system for your business",
+    heading: "Choosing the right AI agent system for your business",
+    word: "Your fit",
+    summary: "There is no single AI agent platform that is right for every business.",
+    body: [
+      { p: "There is no single AI agent platform that is right for every business." },
+      { p: "The best solution depends on the tasks you want to automate, your existing tools, your budget, your security requirements and how much control you want over your infrastructure." },
+      { p: "At Nos Astra, we start with your business needs, not with a particular technology." },
+      { h: "Choosing the agent framework" },
+      { p: "Open-source agent frameworks such as Hermes allow businesses to build and operate AI agents on infrastructure they control." },
+      { p: "Managed agent platforms, low-code automation tools and custom-built agent systems are also viable alternatives." },
+      { p: "Each approach offers a different balance of flexibility, ease of use, maintenance and cost." },
+      { p: "We help you understand these differences and choose the right solution." },
+      { h: "Choosing the AI model" },
+      { p: "The agent and the AI model are separate components." },
+      { p: "Depending on the system, your agents can use models from providers such as OpenAI, Anthropic, Google or DeepSeek, as well as locally hosted models." },
+      { p: "Different tasks may benefit from different models. Routine administrative work, complex reasoning and document analysis do not necessarily require the same computational capabilities or budget." },
+      { h: "Choosing where your agents run" },
+      { p: "Your agent system can operate through a managed cloud platform, on a rented virtual private server or on your own hardware." },
+      { p: "We help you evaluate these options based on:" },
+      { list: ["Infrastructure and operating costs", "Data privacy and security", "Continuous availability", "Integration requirements", "Technical maintenance", "Control over automated workflows"] },
+      { h: "Connecting your existing business tools" },
+      { p: "An AI agent becomes useful when it can interact with the systems your business already relies on." },
+      { p: "Depending on your requirements, this can include email, calendars, databases, CRM systems, spreadsheets, internal documents and external APIs." },
+      { p: "The goal is not to introduce another isolated application, but to connect existing tools into coordinated workflows." },
+      { h: "Designing the right level of autonomy" },
+      { p: "Not every task should be fully automated." },
+      { p: "Some workflows can run independently. Others should require human review or approval before an action is executed." },
+      { p: "We help you establish these boundaries, define permissions and build workflows around your business rules." },
+      { h: "Building for long-term flexibility" },
+      { p: "AI technology is evolving rapidly. Your business should not become unnecessarily dependent on a single model, provider or framework." },
+      { p: "Where practical, we design systems that allow components to be replaced or upgraded as your requirements change." },
+      { p: "Through private guided implementations and live hands-on workshops, Nos Astra helps you build an AI agent system that fits your business — and that you understand, control and can continue to develop." }
     ]
   }
 ];
