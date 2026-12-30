@@ -1,43 +1,20 @@
 # Nos Astra
 
-> Nos Astra is an independent software and AI studio in Njivice, Croatia. It builds custom software, integrates AI into business workflows, and provides practical AI workshops and training.
+> Nos Astra is a hands-on service, not a software product: it helps small businesses set up their own AI agents, through personal implementation sessions and small live workshops. Based in Njivice, Croatia.
 
-Founder: Tamara Martinovic, PhD — https://tamara.rocks
+Founder: Tamara Martinovic, PhD (biotechnology), AI engineer and software developer — https://tamara.rocks
 Contact: hello@nosastra.co
 
 ## Pages
 
-- [Home](https://www.nosastra.co/): custom software, AI workflow integration, and AI workshops and training.
-- [Work](https://www.nosastra.co/work): client projects and products designed and built by Nos Astra.
+- [Home](https://www.nosastra.co/): how autonomous agents differ from chatbots, use cases and the two offers.
 - [Privacy policy](https://www.nosastra.co/privacy.html)
 
-## Custom software
+## Offers
 
-Websites, web applications, internal business tools, client portals and dashboards tailored to how a business works. Websites and business tools for small businesses are part of this offer.
+1. Guided private implementation: personal sessions in which the client deploys and configures their own AI infrastructure, connects tools, creates agents and sets up autonomous workflows. The client owns the infrastructure and accounts.
+2. Live small-group workshops: practical training for business owners who want to implement their own autonomous AI systems.
 
-## AI workflow integration
+## Example use cases
 
-Practical AI integrations for existing business processes: document handling, information search, report preparation and connecting tools. Nos Astra helps choose useful applications of AI, implements the solution and shows clients how to use it.
-
-## AI workshops and training
-
-Hands-on AI workshops and training for individuals and teams, tailored to their experience and goals. Enquire directly at hello@nosastra.co or through the website contact form.
-
-## Work built by Nos Astra
-
-Client projects include the Ehi Babić construction diary, Concept One's website and custom offer system, and Studio KERRI Design's visual catalogue website. Nos Astra products include Welcome Book, a multilingual QR guest guide for holiday rentals, and the Advent Calendar, a branded webshop calendar with daily offers and cart discounts.
-
-The Work page includes screenshots and a scrolling client/collaborator reference strip. The Croatian version is at https://www.nosastra.co/hr/work.
-
-## Working together
-
-Clients work directly with Tamara from the first conversation through delivery. The process covers a conversation, a scoped proposal, implementation or training, and practical use.
-
-## Hrvatski
-
-Nos Astra je neovisni softverski i AI studio u Hrvatskoj. Izrađuje softver po mjeri, uvodi AI u poslovne procese te održava praktične AI radionice i edukacije za pojedince i timove. Web stranice i poslovni alati za mala poduzeća dio su ponude softvera po mjeri.
-
-- Početna: https://www.nosastra.co/hr
-- Radovi: https://www.nosastra.co/hr/work
-- Pravila privatnosti: https://www.nosastra.co/hr/privacy.html
-- Kontakt: hello@nosastra.co
+Lead research, invoice processing, inventory monitoring, recruitment support and campaign monitoring. These are examples of what can be built, not reported client results. Agents run on schedules or events, and the business decides which actions need human approval.

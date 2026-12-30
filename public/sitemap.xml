@@ -2,20 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.nosastra.co/</loc>
-  </url>
-  <url>
-    <loc>https://www.nosastra.co/hr</loc>
-  </url>
-  <url>
-    <loc>https://www.nosastra.co/work</loc>
-  </url>
-  <url>
-    <loc>https://www.nosastra.co/hr/work</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://www.nosastra.co/privacy.html</loc>
-  </url>
-  <url>
-    <loc>https://www.nosastra.co/hr/privacy.html</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
 </urlset>
