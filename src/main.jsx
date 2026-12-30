@@ -7,6 +7,7 @@ import { Analytics } from "@vercel/analytics/react";
 
 import { SpeedInsights } from "@vercel/speed-insights/react";
 
+import { HeroMovie } from "./HeroMovie.jsx";
 import { content, contactEmail } from "./home-content.js";
 
 function Brand() { return <><svg className="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path className="mark-body" d="M 32 2 Q 35.99 15.99 39.64 21.48 L 60.53 22.73 Q 48.46 30.85 44.36 36.02 L 49.63 56.27 Q 38.18 47.3 32 45 L 14.37 56.27 Q 19.36 42.61 19.64 36.02 L 3.47 22.73 Q 18.01 23.26 24.36 21.48 Z" /><path className="mark-facet" d="M 32 2 Q 35.99 15.99 39.64 21.48 L 32 32 Z M 60.53 22.73 Q 48.46 30.85 44.36 36.02 L 32 32 Z M 49.63 56.27 Q 38.18 47.3 32 45 L 32 32 Z M 14.37 56.27 Q 19.36 42.61 19.64 36.02 L 32 32 Z M 3.47 22.73 Q 18.01 23.26 24.36 21.48 L 32 32 Z" /></svg><span className="brand-name">Nos <span>Astra</span></span></>; }
@@ -14,9 +15,11 @@ function Brand() { return <><svg className="brand-mark" viewBox="0 0 64 64" aria
 function Header({ t }) {
   const home = "/";
   const links = [
-    [`${home}#how-it-works`, t.nav.how],
     [`${home}#offers`, t.nav.offers],
-    [`${home}#about`, t.nav.about]
+    [`${home}#use-cases`, t.nav.examples],
+    [`${home}#difference`, t.nav.how],
+    [`${home}#about`, t.nav.about],
+    [`${home}#faq`, t.nav.faq]
   ];
   const items = () => links.map(([href, label]) => <a key={href} href={href}>{label}</a>);
   return <header className="site-header"><div className="shell nav">
@@ -79,25 +82,22 @@ function ContactForm({ t, interest, setInterest }) {
 
 function Hero({ t }) {
   const h = t.hero;
-  return <section className="hero">
-    <div className="hero-content"><div>
+  return <section className="hero"><div className="shell hero-grid">
+    <div>
       <p className="kicker">{h.kicker}</p>
       <h1>{h.title}</h1>
       <p className="hero-copy">{h.copy}</p>
+      <p className="hero-promise">{h.promise}</p>
       <div className="hero-actions"><a className="button" href="#private">{h.primary}</a><a className="hero-secondary" href="#workshops">{h.secondary}</a></div>
-    </div></div>
-    <div className="hero-image"><picture>
-      <source media="(max-width: 800px)" srcSet="/nos-astra-hero-mobile-v1.webp" type="image/webp" />
-      <source srcSet="/nos-astra-hero-desktop-v5.webp" type="image/webp" />
-      <img src="/nos-astra-hero-desktop-v5.png" width="1672" height="941" fetchPriority="high" alt={h.imageAlt} />
-    </picture></div>
-  </section>;
+    </div>
+    <HeroMovie />
+  </div></section>;
 }
 
 function Difference({ t }) {
   const d = t.difference;
   return <section id="difference" className="block"><div className="shell">
-    <div className="section-intro"><h2>{d.title}</h2></div>
+    <div className="section-intro"><h2>{d.title}</h2><p className="section-copy">{d.intro}</p></div>
     <table className="compare">
       <thead><tr><td />{d.columns.map(column => <th scope="col" key={column}>{column}</th>)}</tr></thead>
       <tbody>{d.rows.map(([label, bot, agent]) => <tr key={label}>
@@ -139,6 +139,7 @@ function Offers({ t, setInterest }) {
   return <section id="offers" className="block is-panel"><div className="shell">
     <div className="section-intro"><h2>{o.title}</h2></div>
     <div className="offers">{o.items.map(offer => <article id={offer.id} key={offer.id}>
+      <p className="kicker">{offer.format}</p>
       <h3>{offer.name}</h3>
       <p>{offer.summary}</p>
       <ul>{offer.points.map(point => <li key={point}>{point}</li>)}</ul>
@@ -155,12 +156,29 @@ function About({ t }) {
     <div>
       <h2>{a.title}</h2>
       <p>{a.copy}</p>
+      <p className="about-difference">{a.difference}</p>
       <p className="about-links">
         <a href="https://tamara.rocks/cv.html" target="_blank" rel="noopener noreferrer">{a.cv} ↗</a>
         <a href="https://www.linkedin.com/in/tamara-codes" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         <a href="https://github.com/tamara-codes" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </p>
     </div>
+  </div></section>;
+}
+
+function Process({ t }) {
+  const p = t.process;
+  return <section id="working-together" className="block is-panel"><div className="shell">
+    <div className="section-intro"><h2>{p.title}</h2></div>
+    <ol className="triggers is-four">{p.items.map(([title, copy]) => <li key={title}><h3>{title}</h3><p>{copy}</p></li>)}</ol>
+  </div></section>;
+}
+
+function Faq({ t }) {
+  const f = t.faq;
+  return <section id="faq" className="block is-panel"><div className="shell faq">
+    <div className="section-intro"><h2>{f.title}</h2></div>
+    <div>{f.items.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
   </div></section>;
 }
 
@@ -180,11 +198,13 @@ function Home({ t }) {
   }, []);
   return <main id="top">
     <Hero t={t} />
-    <Difference t={t} />
-    <UseCases t={t} />
-    <HowItWorks t={t} />
     <Offers t={t} setInterest={setInterest} />
+    <UseCases t={t} />
+    <Difference t={t} />
+    <HowItWorks t={t} />
+    <Process t={t} />
     <About t={t} />
+    <Faq t={t} />
     <Contact t={t} interest={interest} setInterest={setInterest} />
   </main>;
 }

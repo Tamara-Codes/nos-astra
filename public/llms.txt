@@ -12,8 +12,8 @@ Contact: hello@nosastra.co
 
 ## Offers
 
-1. Guided private implementation: personal sessions in which the client deploys and configures their own AI infrastructure, connects tools, creates agents and sets up autonomous workflows. The client owns the infrastructure and accounts.
-2. Live small-group workshops: practical training for business owners who want to implement their own autonomous AI systems.
+1. Private AI agent implementation: personal sessions in which the client deploys and configures their own AI infrastructure, connects tools, creates agents and sets up autonomous workflows. The client owns the infrastructure and accounts.
+2. Live AI agent workshops: practical training for business owners who want to implement their own autonomous AI systems.
 
 ## Example use cases
 
