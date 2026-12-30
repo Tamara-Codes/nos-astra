@@ -2,7 +2,7 @@
 // Guides that are written but not published yet are in resources-drafts.js.
 export const options = [
   { name: "Managed cloud", agent: "Provider's server", model: "Cloud provider", headline: "Easy setup and managed infrastructure.", detail: "Typically has usage limits and provider-defined automation options." },
-  { name: "Self-hosted VPS", tag: "My experiment", agent: "Your rented server", model: "Cloud provider", headline: "Can run 24/7, with custom event-driven automation.", detail: "More control; server and possible model fees, security and upkeep." },
+  { name: "Self-hosted VPS", tag: "My choice", agent: "Your rented server", model: "Cloud provider", headline: "Can run 24/7, with custom event-driven automation.", detail: "More control; server and possible model fees, security and upkeep." },
   { name: "Local agent + API", agent: "Your computer", model: "Cloud provider", headline: "Direct access to permitted PC files.", detail: "PC must stay on for unattended tasks; possible model fees." },
   { name: "Fully local", agent: "Your computer", model: "Your own hardware", headline: "No external model API fees for local inference.", detail: "Hardware, electricity and performance matter." }
 ];
@@ -29,8 +29,8 @@ export const guides = [
     heading: "4 common ways to run an AI agent",
     summary: "Where the agent runs and where the model runs are separate choices.",
     options,
-    callout: { title: "Self-hosted does not mean fully local.", text: "My plan: Hermes on a VPS, with DeepSeek via API. Model requests still leave my server." },
-    notes: ["All four can support autonomous tasks when configured.", "VPS agents can access PC files via sync or secure remote access.", "Models can also run on remote GPU servers. Online tools may send data externally."]
+    callout: { title: "Self-hosted does not mean fully local." },
+    notes: ["All four can run scheduled tasks when configured. Reacting to events, such as a new email, depends on the platform and setup.", "VPS agents can access PC files via sync or secure remote access.", "Models can also run on remote GPU servers. Online tools may send data externally."]
   },
   {
     slug: "what-is-a-vps",

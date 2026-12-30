@@ -82,7 +82,7 @@ const body = (guide) => {
 };
 
 const sheet = (guide) => `<div class="options">${guide.options.map(option).join("")}</div>
-  <div class="callout"><h2>${escape(guide.callout.title)}</h2><p>${escape(guide.callout.text)}</p></div>
+  <div class="callout"><h2>${escape(guide.callout.title)}</h2></div>
   <ul class="notes">${guide.notes.map((note) => `<li>${escape(note)}</li>`).join("")}</ul>`;
 
 const page = ({ title, description, path, main }) => `<!doctype html>
