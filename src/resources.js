@@ -5,3 +5,8 @@ import { injectSpeedInsights } from "@vercel/speed-insights";
 
 inject();
 injectSpeedInsights();
+
+const header = document.querySelector(".site-header");
+const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 24);
+addEventListener("scroll", onScroll, { passive: true });
+onScroll();

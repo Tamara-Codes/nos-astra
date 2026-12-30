@@ -17,18 +17,19 @@ function Brand() { return <><svg className="brand-mark" viewBox="0 0 64 64" aria
 function Header({ t }) {
   const home = "/";
   const links = [
+    [home, t.nav.home],
     [`${home}#offers`, t.nav.offers],
     ["/resources/", t.nav.resources],
     [`${home}#faq`, t.nav.faq]
   ];
-  const items = () => links.map(([href, label]) => <a key={href} href={href}>{label}</a>);
+  const items = () => links.map(([href, label]) => <a key={href} href={href} aria-current={href === home ? "page" : undefined}>{label}</a>);
   return <header className="site-header"><div className="shell nav">
     <a className="brand" href={home} aria-label="Nos Astra home"><Brand /></a>
     <nav className="nav-links" aria-label={t.nav.label}>
       <div className="nav-inline">{items()}</div>
       <a className="nav-contact" href={`${home}#contact`}>{t.nav.contact}</a>
       <details className="nav-menu" onClick={(event) => { if (event.target.closest("a")) event.currentTarget.open = false; }}>
-        <summary>{t.nav.menu}</summary>
+        <summary aria-label={t.nav.menu}>{t.nav.menu}</summary>
         <div>{items()}</div>
       </details>
     </nav>

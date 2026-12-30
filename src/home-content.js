@@ -2,7 +2,7 @@ import { hosting } from "./resources-content.js";
 // Homepage copy. Shared by the React page (src/main.jsx) and by the
 // build, which renders the no-JavaScript fallback from it.
 export const content = {
-    nav: { offers: "Offers", examples: "Examples", how: "How it works", about: "About", resources: "Resources", faq: "FAQ", contact: "Contact", menu: "Menu", label: "Main navigation" },
+    nav: { home: "Home", offers: "Offers", examples: "Examples", how: "How it works", about: "About", resources: "Resources", faq: "FAQ", contact: "Contact", menu: "Menu", label: "Main navigation" },
     title: "Nos Astra: AI Agent Implementation for Small Businesses",
     description: "Set up your own AI agents with an AI engineer: private one-to-one implementation or live small-group workshops. You own the system and stay in control.",
     shareAlt: "Nos Astra: AI agent implementation for small businesses",

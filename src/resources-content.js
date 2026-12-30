@@ -27,7 +27,6 @@ export const guides = [
     title: "Cloud, self-hosted or local AI agents",
     heading: "4 common ways to run an AI agent",
     summary: "Where the agent runs and where the model runs are separate choices.",
-    image: "/agent-hosting-cover.svg",
     options,
     callout: { title: "Self-hosted does not mean fully local.", text: "My plan: Hermes on a VPS, with DeepSeek via API. Model requests still leave my server." },
     notes: ["All four can support autonomous tasks when configured.", "VPS agents can access PC files via sync or secure remote access.", "Models can also run on remote GPU servers. Online tools may send data externally."]

@@ -8,13 +8,13 @@ const escape = (value) => String(value).replace(/[&<>"]/g, (c) => ({ "&": "&amp;
 const star = "M 32 2 Q 35.99 15.99 39.64 21.48 L 60.53 22.73 Q 48.46 30.85 44.36 36.02 L 49.63 56.27 Q 38.18 47.3 32 45 L 14.37 56.27 Q 19.36 42.61 19.64 36.02 L 3.47 22.73 Q 18.01 23.26 24.36 21.48 Z";
 const facets = "M 32 2 Q 35.99 15.99 39.64 21.48 L 32 32 Z M 60.53 22.73 Q 48.46 30.85 44.36 36.02 L 32 32 Z M 49.63 56.27 Q 38.18 47.3 32 45 L 32 32 Z M 14.37 56.27 Q 19.36 42.61 19.64 36.02 L 32 32 Z M 3.47 22.73 Q 18.01 23.26 24.36 21.48 L 32 32 Z";
 
-const links = `<a href="/#offers">Offers</a><a href="/resources/" class="is-current">Resources</a><a href="/#faq">FAQ</a>`;
+const links = `<a href="/">Home</a><a href="/#offers">Offers</a><a href="/resources/" aria-current="page">Resources</a><a href="/#faq">FAQ</a>`;
 
 // A title strip that opens into a picture card on hover; on touch screens the card is always shown.
 const card = (g) => `<li><a class="story" href="/resources/${g.slug}/">
   <h2 class="story-title">${escape(g.title)}</h2>
   <div class="story-card">
-    <img src="${g.image}" alt="" />
+    <div class="story-tiles" aria-hidden="true">${g.options.map((o) => `<span${o.tag ? ' class="is-marked"' : ""}>${escape(o.name)}</span>`).join("")}</div>
     <p class="story-card-title" aria-hidden="true">${escape(g.title)}</p>
     <p>${escape(g.summary)}</p>
     <p class="story-meta">Read the guide →</p>
@@ -43,16 +43,17 @@ const page = ({ title, description, path, main }) => `<!doctype html>
     <meta property="og:image" content="${site}/nos-astra-hero-desktop-v5.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/nos-astra-star.svg" />
+    <link rel="stylesheet" href="/src/header.css" />
     <link rel="stylesheet" href="/src/resources.css" />
     <script type="module" src="/src/resources.js"></script>
   </head>
   <body class="${path === "/resources/" ? "is-index" : ""}">
-    <header><div class="shell nav">
-      <a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#f2f2f0" d="${star}" /><path fill="#b3c589" d="${facets}" /></svg><b>Nos <span>Astra</span></b></a>
-      <nav aria-label="Main navigation">
-        <div class="inline">${links}</div>
-        <a class="contact" href="/#contact">Contact</a>
-        <details><summary>Menu</summary><div>${links}</div></details>
+    <header class="site-header"><div class="shell nav">
+      <a class="brand" href="/" aria-label="Nos Astra home"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path class="mark-body" d="${star}" /><path class="mark-facet" d="${facets}" /></svg><span class="brand-name">Nos <span>Astra</span></span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <div class="nav-inline">${links}</div>
+        <a class="nav-contact" href="/#contact">Contact</a>
+        <details class="nav-menu"><summary aria-label="Menu">Menu</summary><div>${links}</div></details>
       </nav>
     </div></header>
     <main class="shell">${main}</main>
