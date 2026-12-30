@@ -46,7 +46,7 @@ function Sends() {
     <div className="movie-card movie-slide">
       <p className="movie-small">Message from your agent</p>
       <p>A draft to Ana at Example Logistics is ready.</p>
-      <div className="movie-buttons"><span className="movie-approve">Send</span><span>Edit</span><span>Skip</span></div>
+      <div className="movie-buttons"><span className="movie-approve">Approve</span><span>Edit</span><span>Skip</span></div>
     </div>
     <p className="movie-status movie-done">✓ Sent to Ana.</p>
   </>;
@@ -67,7 +67,7 @@ function FollowsUp() {
   </>;
 }
 
-const SCENES = [["Starts", Starts], ["Finds", Finds], ["Writes", Writes], ["You send", Sends], ["Follow-up", FollowsUp]];
+const SCENES = [["Starts", Starts], ["Finds", Finds], ["Writes", Writes], ["You approve", Sends], ["Follow-up", FollowsUp]];
 
 export function HeroMovie() {
   const [still] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);

@@ -1,0 +1,94 @@
+// Writes the Resources pages as plain HTML files, so search engines and link previews can read them.
+// Vite calls this when it starts; restart the dev server after changing the text.
+import { mkdirSync, writeFileSync } from "node:fs";
+import { guides, resourcesPage } from "./resources-content.js";
+
+const site = "https://www.nosastra.co";
+const escape = (value) => String(value).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const star = "M 32 2 Q 35.99 15.99 39.64 21.48 L 60.53 22.73 Q 48.46 30.85 44.36 36.02 L 49.63 56.27 Q 38.18 47.3 32 45 L 14.37 56.27 Q 19.36 42.61 19.64 36.02 L 3.47 22.73 Q 18.01 23.26 24.36 21.48 Z";
+const facets = "M 32 2 Q 35.99 15.99 39.64 21.48 L 32 32 Z M 60.53 22.73 Q 48.46 30.85 44.36 36.02 L 32 32 Z M 49.63 56.27 Q 38.18 47.3 32 45 L 32 32 Z M 14.37 56.27 Q 19.36 42.61 19.64 36.02 L 32 32 Z M 3.47 22.73 Q 18.01 23.26 24.36 21.48 L 32 32 Z";
+
+const links = `<a href="/#offers">Offers</a><a href="/resources/" class="is-current">Resources</a><a href="/#faq">FAQ</a>`;
+
+// A title strip that opens into a picture card on hover; on touch screens the card is always shown.
+const card = (g) => `<li><a class="story" href="/resources/${g.slug}/">
+  <h2 class="story-title">${escape(g.title)}</h2>
+  <div class="story-card">
+    <img src="${g.image}" alt="" />
+    <p class="story-card-title" aria-hidden="true">${escape(g.title)}</p>
+    <p>${escape(g.summary)}</p>
+    <p class="story-meta">Read the guide →</p>
+  </div>
+</a></li>`;
+
+const option = (o) => `<section class="option${o.tag ? " is-marked" : ""}">
+  <h2>${escape(o.name)}${o.tag ? ` <span>${escape(o.tag)}</span>` : ""}</h2>
+  <dl><div><dt>Agent runs on</dt><dd>${escape(o.agent)}</dd></div><i aria-hidden="true">→</i><div><dt>Model runs on</dt><dd>${escape(o.model)}</dd></div></dl>
+  <p><strong>${escape(o.headline)}</strong> ${escape(o.detail)}</p>
+</section>`;
+
+const page = ({ title, description, path, main }) => `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>${escape(title)} | Nos Astra</title>
+    <meta name="description" content="${escape(description)}" />
+    <link rel="canonical" href="${site}${path}" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="${escape(title)}" />
+    <meta property="og:description" content="${escape(description)}" />
+    <meta property="og:url" content="${site}${path}" />
+    <meta property="og:image" content="${site}/nos-astra-hero-desktop-v5.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/nos-astra-star.svg" />
+    <link rel="stylesheet" href="/src/resources.css" />
+    <script type="module" src="/src/resources.js"></script>
+  </head>
+  <body class="${path === "/resources/" ? "is-index" : ""}">
+    <header><div class="shell nav">
+      <a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#f2f2f0" d="${star}" /><path fill="#b3c589" d="${facets}" /></svg><b>Nos <span>Astra</span></b></a>
+      <nav aria-label="Main navigation">
+        <div class="inline">${links}</div>
+        <a class="contact" href="/#contact">Contact</a>
+        <details><summary>Menu</summary><div>${links}</div></details>
+      </nav>
+    </div></header>
+    <main class="shell">${main}</main>
+    <footer><div class="shell"><p>© Nos Astra.</p><p><a href="/">Home</a><a href="/privacy.html">Privacy</a><a href="mailto:hello@nosastra.co">hello@nosastra.co</a></p></div></footer>
+  </body>
+</html>
+`;
+
+export function writeResourcePages() {
+  const inputs = {};
+  const write = (name, folder, options) => {
+    mkdirSync(folder, { recursive: true });
+    writeFileSync(`${folder}/index.html`, page(options));
+    inputs[name] = `${folder}/index.html`;
+  };
+
+  write("resources", "resources", {
+    title: resourcesPage.title,
+    description: resourcesPage.description,
+    path: "/resources/",
+    main: `<h1>${escape(resourcesPage.title)}</h1><p class="lead">${escape(resourcesPage.intro)}</p>
+      <ul class="guides">${guides.map(card).join("")}</ul>`
+  });
+
+  for (const guide of guides) {
+    write(guide.slug, `resources/${guide.slug}`, {
+      title: guide.title,
+      description: guide.summary,
+      path: `/resources/${guide.slug}/`,
+      main: `<article><p class="back"><a href="/resources/">← Resources</a></p><h1>${escape(guide.heading)}</h1><p class="lead">${escape(guide.summary)}</p>
+        <div class="options">${guide.options.map(option).join("")}</div>
+        <div class="callout"><h2>${escape(guide.callout.title)}</h2><p>${escape(guide.callout.text)}</p></div>
+        <ul class="notes">${guide.notes.map((note) => `<li>${escape(note)}</li>`).join("")}</ul>
+        <p class="byline">By Tamara Martinović, Nos Astra</p></article>
+        <aside class="download"><div><h2>Want help setting one up?</h2><p>Private implementation or a small live workshop.</p></div><a class="button" href="/#offers">See the offers</a></aside>`
+    });
+  }
+  return inputs;
+}

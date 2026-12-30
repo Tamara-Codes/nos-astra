@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { homeFallback } from "./src/home-content.js";
+import { writeResourcePages } from "./src/resources-pages.js";
 
 // The no-JavaScript fallback goes into index.html itself, in dev and in the build.
 const homeFallbackPlugin = {
@@ -19,6 +20,7 @@ export default defineConfig({
         privacy: "privacy.html",
         // Standalone demo page for Bauteka outreach (nosastra.co/bauteka), linked from cold emails.
         bauteka: "bauteka/index.html",
+        ...writeResourcePages(),
       },
     },
   },

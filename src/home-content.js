@@ -1,7 +1,8 @@
+import { hosting } from "./resources-content.js";
 // Homepage copy. Shared by the React page (src/main.jsx) and by the
 // build, which renders the no-JavaScript fallback from it.
 export const content = {
-    nav: { offers: "Offers", examples: "Examples", how: "How it works", about: "About", faq: "FAQ", contact: "Contact", menu: "Menu", label: "Main navigation" },
+    nav: { offers: "Offers", examples: "Examples", how: "How it works", about: "About", resources: "Resources", faq: "FAQ", contact: "Contact", menu: "Menu", label: "Main navigation" },
     title: "Nos Astra: AI Agent Implementation for Small Businesses",
     description: "Set up your own AI agents with an AI engineer: private one-to-one implementation or live small-group workshops. You own the system and stay in control.",
     shareAlt: "Nos Astra: AI agent implementation for small businesses",
@@ -144,6 +145,7 @@ export function homeFallback() {
     ${section(t.offers.title, t.offers.items.map(o => `<h3>${escape(o.name)}</h3><p>${escape(o.summary)}</p><ul>${o.points.map(p => `<li>${escape(p)}</li>`).join("")}</ul>${o.note ? `<p>${escape(o.note)}</p>` : ""}`).join(""))}
     ${section(t.useCases.title, `<p>${escape(t.useCases.note)}</p>${t.useCases.items.map(({ title, steps }) => `<h3>${escape(title)}</h3><ol>${steps.map(([when, what]) => `<li>${escape(when)}: ${escape(what)}.</li>`).join("")}</ol>`).join("")}`)}
     ${section(t.difference.title, `<p>${escape(t.difference.intro)}</p>${t.difference.rows.map(([label, hosted, own]) => `<p><strong>${escape(label)}:</strong> ${t.difference.columns[0]}: ${escape(hosted)}. ${t.difference.columns[1]}: ${escape(own)}.</p>`).join("")}`)}
+    ${section(hosting.title, `<p>${escape(hosting.intro)}</p>${hosting.rows.map(([name, ...cells]) => `<p><strong>${escape(name)}:</strong> ${cells.map(escape).join(". ")}</p>`).join("")}<p>${escape(hosting.note)}</p><p><a href="/resources/">Read the guide</a></p>`)}
     ${section(t.how.title, `${pairs(t.how.items)}<p>${escape(t.how.note)}</p>`)}
     ${section(t.about.title, `<p>${escape(t.about.copy)}</p><p>${escape(t.about.difference)}</p>`)}
     ${section(t.faq.title, pairs(t.faq.items))}
