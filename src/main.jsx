@@ -10,7 +10,6 @@ import { SpeedInsights } from "@vercel/speed-insights/react";
 import { AgentStory } from "./AgentStory.jsx";
 import { HeroMovie } from "./HeroMovie.jsx";
 import { content, contactEmail } from "./home-content.js";
-import { hosting } from "./resources-content.js";
 
 function Brand() { return <><svg className="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path className="mark-body" d="M 32 2 Q 35.99 15.99 39.64 21.48 L 60.53 22.73 Q 48.46 30.85 44.36 36.02 L 49.63 56.27 Q 38.18 47.3 32 45 L 14.37 56.27 Q 19.36 42.61 19.64 36.02 L 3.47 22.73 Q 18.01 23.26 24.36 21.48 Z" /><path className="mark-facet" d="M 32 2 Q 35.99 15.99 39.64 21.48 L 32 32 Z M 60.53 22.73 Q 48.46 30.85 44.36 36.02 L 32 32 Z M 49.63 56.27 Q 38.18 47.3 32 45 L 32 32 Z M 14.37 56.27 Q 19.36 42.61 19.64 36.02 L 32 32 Z M 3.47 22.73 Q 18.01 23.26 24.36 21.48 L 32 32 Z" /></svg><span className="brand-name">Nos <span>Astra</span></span></>; }
 
@@ -108,23 +107,6 @@ function Difference({ t }) {
   </div></section>;
 }
 
-function Hosting() {
-  return <section id="hosting" className="block is-panel"><div className="shell">
-    <div className="section-intro"><h2>{hosting.title}</h2><p className="section-copy">{hosting.intro}</p></div>
-    <table className="compare hosting">
-      <thead><tr><td />{hosting.head.slice(1).map(column => <th scope="col" key={column}>{column}</th>)}</tr></thead>
-      <tbody>{hosting.rows.map(([name, ...cells]) => <tr key={name}>
-        <th scope="row">{name}</th>{cells.map((cell, index) => <td data-label={hosting.head[index + 1]} key={index}>{cell}</td>)}
-      </tr>)}</tbody>
-    </table>
-    <p className="block-note">{hosting.note}</p>
-    <p className="hosting-links">
-      <a className="button" href="/guides/cloud-self-hosted-local/">See the full comparison</a>
-      <a className="hero-secondary" href="/guides/">All guides</a>
-    </p>
-  </div></section>;
-}
-
 function UseCases({ t }) {
   const u = t.useCases;
   const [selected, setSelected] = useState(0);
@@ -202,7 +184,6 @@ function Home({ t }) {
     <Offers t={t} setInterest={setInterest} />
     <UseCases t={t} />
     <Difference t={t} />
-    <Hosting />
     <AgentStory t={t} />
     <About t={t} />
     <Faq t={t} />

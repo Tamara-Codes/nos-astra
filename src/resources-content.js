@@ -7,14 +7,6 @@ export const options = [
   { name: "Fully local", agent: "Your computer", model: "Your own hardware", headline: "No external model API fees for local inference.", detail: "Hardware, electricity and performance matter." }
 ];
 
-export const hosting = {
-  title: "Where do AI agents run?",
-  intro: "Where the agent runs and where the model runs are separate choices.",
-  head: ["Option", "Agent runs on", "Model runs on", "In short"],
-  rows: options.map((o) => [o.name, o.agent, o.model, o.headline]),
-  note: "Self-hosted does not mean fully local. With an online model, what the agent sends to it still leaves your server."
-};
-
 export const resourcesPage = {
   title: "Understand AI agents",
   intro: "Practical guides for businesses looking to understand, build and implement AI agent systems.",

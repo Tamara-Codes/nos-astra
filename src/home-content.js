@@ -1,4 +1,3 @@
-import { hosting } from "./resources-content.js";
 // Homepage copy. Shared by the React page (src/main.jsx) and by the
 // build, which renders the no-JavaScript fallback from it.
 export const content = {
@@ -16,13 +15,13 @@ export const content = {
       secondary: "Explore workshops"
     },
     difference: {
-      title: "A chat assistant, or an agent system of your own?",
-      intro: "Many assistants can now run tasks and scheduled routines too. The difference is how far you can shape, control and own the system.",
-      columns: ["Hosted assistant", "Your own agent system"],
+      title: "A chatbot, or a whole agentic system?",
+      intro: "A chatbot is something you talk to. An agentic system carries work through your tools.",
+      columns: ["Chatbot", "Agentic system"],
       rows: [
-        ["Where it runs", "Inside the provider's product", "On infrastructure you control"],
-        ["What it connects to", "The integrations the provider offers", "The tools you choose and configure"],
-        ["Rules and approvals", "The settings the product gives you", "Limits and approval steps you define"]
+        ["How work starts", "You open it and ask", "A schedule, an event or your request"],
+        ["What it does", "Answers and drafts in the conversation", "Carries out steps across your tools"],
+        ["Your part", "Take the answer and do the next step", "Set the rules and approve what matters"]
       ]
     },
     useCases: {
@@ -145,7 +144,6 @@ export function homeFallback() {
     ${section(t.offers.title, t.offers.items.map(o => `<h3>${escape(o.name)}</h3><p>${escape(o.summary)}</p><ul>${o.points.map(p => `<li>${escape(p)}</li>`).join("")}</ul>${o.note ? `<p>${escape(o.note)}</p>` : ""}`).join(""))}
     ${section(t.useCases.title, `<p>${escape(t.useCases.note)}</p>${t.useCases.items.map(({ title, steps }) => `<h3>${escape(title)}</h3><ol>${steps.map(([when, what]) => `<li>${escape(when)}: ${escape(what)}.</li>`).join("")}</ol>`).join("")}`)}
     ${section(t.difference.title, `<p>${escape(t.difference.intro)}</p>${t.difference.rows.map(([label, hosted, own]) => `<p><strong>${escape(label)}:</strong> ${t.difference.columns[0]}: ${escape(hosted)}. ${t.difference.columns[1]}: ${escape(own)}.</p>`).join("")}`)}
-    ${section(hosting.title, `<p>${escape(hosting.intro)}</p>${hosting.rows.map(([name, ...cells]) => `<p><strong>${escape(name)}:</strong> ${cells.map(escape).join(". ")}</p>`).join("")}<p>${escape(hosting.note)}</p><p><a href="/guides/">Read the guide</a></p>`)}
     ${section(t.how.title, `${pairs(t.how.items)}<p>${escape(t.how.note)}</p>`)}
     ${section(t.about.title, `<p>${escape(t.about.copy)}</p><p>${escape(t.about.difference)}</p>`)}
     ${section(t.faq.title, pairs(t.faq.items))}
