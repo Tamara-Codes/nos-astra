@@ -21,8 +21,6 @@ export const resourcesPage = {
   description: "Plain-language guides to AI agents for business owners, starting with where agents run: cloud, self-hosted or local."
 };
 
-export const cheatSheetUrl = "/ai-agent-hosting-cheat-sheet.pdf";
-
 export const guides = [
   {
     slug: "cloud-self-hosted-local",

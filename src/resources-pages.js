@@ -1,7 +1,7 @@
 // Writes the Guides pages as plain HTML files, so search engines and link previews can read them.
 // Vite calls this when it starts; restart the dev server after changing the text.
 import { mkdirSync, writeFileSync } from "node:fs";
-import { cheatSheetUrl, guides, resourcesPage } from "./resources-content.js";
+import { guides, resourcesPage } from "./resources-content.js";
 
 const site = "https://www.nosastra.co";
 const escape = (value) => String(value).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -81,8 +81,7 @@ const body = (guide) => {
   return parts.join("");
 };
 
-const sheet = (guide) => `<p class="sheet"><a class="button" href="${cheatSheetUrl}" download>Download the cheat sheet (PDF)</a></p>
-  <div class="options">${guide.options.map(option).join("")}</div>
+const sheet = (guide) => `<div class="options">${guide.options.map(option).join("")}</div>
   <div class="callout"><h2>${escape(guide.callout.title)}</h2><p>${escape(guide.callout.text)}</p></div>
   <ul class="notes">${guide.notes.map((note) => `<li>${escape(note)}</li>`).join("")}</ul>`;
 

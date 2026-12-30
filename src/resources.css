@@ -85,8 +85,6 @@ article > h1 + p:not(.lead) { margin-top: 72px; }
 .diagram .parts .node::after { top: calc(100% + 2px); height: 30px; }
 .diagram small { display: block; margin-top: 8px; color: var(--olive); font-size: 14px; }
 @media (max-width: 640px) { .diagram .node { font-size: 15px; } .diagram .parts { --gap: 8px; } .diagram .parts .node { padding: 14px 4px; font-size: 14px; } .diagram small { font-size: 12px; } }
-article .sheet { margin: -16px 0 32px; }
-article .sheet .button { display: inline-block; color: var(--ink); line-height: 1.4; }
 .options { display: grid; gap: 16px; }
 .option { padding: 26px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(160deg, #1d1f1a, var(--surface) 65%); }
 .option.is-marked { border-color: var(--olive); box-shadow: 0 0 44px rgba(179, 197, 137, .16); }
