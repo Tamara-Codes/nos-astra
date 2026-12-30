@@ -1,4 +1,4 @@
-// Text of the Resources page and its guides. Each guide becomes its own page at /resources/<slug>/.
+// Text of the Guides page and its guides. Each guide becomes its own page at /guides/<slug>/.
 // Guides that are written but not published yet are in resources-drafts.js.
 export const options = [
   { name: "Managed cloud", agent: "Provider's server", model: "Cloud provider", headline: "Easy setup and managed infrastructure.", detail: "Typically has usage limits and provider-defined automation options." },
@@ -17,7 +17,7 @@ export const hosting = {
 
 export const resourcesPage = {
   title: "Understand AI agents",
-  intro: "Practical guides for business owners and curious professionals.",
+  intro: "Practical guides for businesses looking to understand, build and implement AI agent systems.",
   description: "Plain-language guides to AI agents for business owners, starting with where agents run: cloud, self-hosted or local."
 };
 
@@ -26,6 +26,7 @@ export const cheatSheetUrl = "/ai-agent-hosting-cheat-sheet.pdf";
 export const guides = [
   {
     slug: "cloud-self-hosted-local",
+    art: "hosting",
     title: "Cloud, self-hosted or local AI agents",
     heading: "4 common ways to run an AI agent",
     summary: "Where the agent runs and where the model runs are separate choices.",
@@ -37,7 +38,7 @@ export const guides = [
     slug: "what-is-a-vps",
     title: "What is a VPS and why would your AI agent need one?",
     heading: "What is a VPS and why would your AI agent need one?",
-    word: "VPS",
+    art: "vps",
     summary: "A computer that stays switched on when you close your laptop, go on holiday or fall asleep.",
     body: [
       { p: "Imagine having a computer that stays switched on even when you close your laptop, go on holiday or fall asleep." },
@@ -72,7 +73,15 @@ export const guides = [
     slug: "choosing-an-ai-agent-system",
     title: "Choosing the right AI agent system for your business",
     heading: "Choosing the right AI agent system for your business",
-    word: "Your fit",
+    art: "system",
+    // Shown after the first three paragraphs.
+    diagram: {
+      after: 3,
+      needs: "Your business needs",
+      framework: "Agent framework",
+      parts: [["AI model", "Cloud or local"], ["Hosting", "Cloud · VPS · PC"], ["Integrations", "Your tools"]],
+      result: "Your AI agent system"
+    },
     summary: "There is no single AI agent platform that is right for every business.",
     body: [
       { p: "There is no single AI agent platform that is right for every business." },

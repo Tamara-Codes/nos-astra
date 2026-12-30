@@ -23,14 +23,68 @@ article li { margin-bottom: 8px; }
 .card:is(:hover, :focus-visible) h2 { color: var(--olive); }
 .card p { margin: 10px 24px 0; color: var(--muted); line-height: 1.55; }
 .card .card-meta { margin-top: auto; padding: 16px 0 22px; color: var(--paper); font-size: 14px; font-weight: 700; }
-.story-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 16px; }
-.story-tiles span { display: flex; align-items: flex-end; padding: 10px 12px; border: 1px solid rgba(179, 197, 137, .35); border-radius: 14px; background: #1a1c17; font-family: "Fraunces", Georgia, serif; font-size: 16px; font-weight: 600; line-height: 1.15; }
-.story-tiles .is-marked { border-color: var(--olive); background: var(--olive); color: var(--ink); }
-.word { place-self: center; color: var(--olive); font: 600 72px "Fraunces", Georgia, serif; }
+.art { width: 100%; height: 100%; min-height: 0; fill: none; stroke: var(--paper); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.art .pick rect { stroke: var(--olive); fill: #1a1c17; }
+.art .pick path { stroke: var(--olive); }
+.art .dim { fill: rgba(179, 197, 137, .28); stroke: none; }
+.art .on { fill: var(--olive); stroke: none; }
+.art .link { stroke: var(--olive); stroke-opacity: .55; }
+.art .fill { fill: var(--olive); stroke: var(--olive); }
+.art .tick { stroke: var(--ink); stroke-width: 3.5; }
+.scene { max-width: 640px; margin: 32px auto 36px; padding: 16px; border: 1px solid var(--line); border-radius: 22px; background: #121310; }
+.scene svg { display: block; width: 100%; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.scene text { stroke: none; text-anchor: middle; font: 700 13px "Plus Jakarta Sans Variable", sans-serif; fill: var(--muted); }
+.scene .code { text-anchor: start; font: 700 12px ui-monospace, Consolas, monospace; fill: var(--ink); }
+.scene .ssh text { fill: var(--olive); }
+.scene .lid { stroke: var(--paper); stroke-width: 2; fill: #23261f; }
+.scene .screen { fill: rgba(179, 197, 137, .16); }
+.scene .lit { fill: var(--olive); animation: lit 12s infinite; }
+.scene .camera { fill: var(--olive); }
+.scene .base { fill: var(--paper); }
+.scene .notch { fill: #8d9088; }
+@keyframes lit { 0%, 44% { opacity: 1; } 46%, 98% { opacity: 0; } 100% { opacity: 1; } }
+.scene .step { font-size: 15px; fill: var(--olive); }
+.scene .box { stroke: var(--paper); stroke-width: 2; fill: #1a1c17; }
+.scene .ssh path { stroke: var(--olive); stroke-width: 3; }
+.scene .light { fill: var(--olive); animation: blink 1.2s infinite; }
+.scene .mail rect { fill: var(--olive); }
+.scene .mail path { stroke: var(--ink); stroke-width: 2.5; }
+.scene .done circle { fill: var(--olive); }
+.scene .done path { stroke: var(--ink); stroke-width: 3; }
+.ssh, .term-on, .s1 { animation: step-1 12s infinite; }
+.term-off, .s2 { animation: step-2 12s infinite; }
+.s3 { animation: step-3 12s infinite; }
+.s4 { animation: step-4 12s infinite; }
+.mail { animation: mail 12s infinite; }
+.done { animation: done 12s infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+@keyframes step-1 { 0% { opacity: 0; } 3%, 24% { opacity: 1; } 26%, 100% { opacity: 0; } }
+@keyframes step-2 { 0%, 25% { opacity: 0; } 27%, 44% { opacity: 1; } 46%, 100% { opacity: 0; } }
+@keyframes step-3 { 0%, 45% { opacity: 0; } 47%, 64% { opacity: 1; } 66%, 100% { opacity: 0; } }
+@keyframes step-4 { 0%, 65% { opacity: 0; } 67%, 98% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes mail { 0%, 65% { opacity: 0; transform: translateX(14px); } 68% { opacity: 1; transform: translateX(14px); } 80%, 98% { opacity: 1; transform: translateX(0); } 100% { opacity: 0; transform: translateX(0); } }
+@keyframes done { 0%, 82% { opacity: 0; } 86%, 98% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .scene * { animation: none !important; } .ssh, .term-on, .term-off, .s1, .s2, .s3, .scene .lit { opacity: 0; } }
 .is-index main { padding-top: 170px; padding-bottom: 110px; }
-@media (max-width: 640px) { .guides { grid-template-columns: 1fr; } .is-index main { padding-top: 120px; } }
+@media (max-width: 640px) { .scene { padding: 8px; } .scene .step { font-size: 20px; } .scene .name { font-size: 17px; } .guides { grid-template-columns: 1fr; } .is-index main { padding-top: 120px; } }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
-article > h1 + p:not(.lead) { margin-top: 44px; }
+article > h1 + p:not(.lead) { margin-top: 72px; }
+@media (max-width: 640px) { article > h1 + p:not(.lead) { margin-top: 52px; } }
+.diagram { max-width: 500px; margin: 40px auto; text-align: center; }
+.diagram .node { max-width: 320px; margin: 0 auto; padding: 17px 10px; border: 2px solid var(--olive); border-radius: 12px; background: #252a20; font-size: 18px; line-height: 1.3; }
+.diagram .node.is-first { background: var(--olive); color: var(--ink); font-weight: 700; }
+.diagram > .node + .node, .diagram .parts + .node { position: relative; margin-top: 36px; }
+.diagram > .node + .node::before, .diagram .parts + .node::before { content: ""; position: absolute; bottom: calc(100% + 2px); left: calc(50% - 1px); width: 2px; height: 36px; background: #8a9a6b; }
+.diagram .parts { --gap: 18px; position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: 36px; padding: 32px 0; }
+.diagram .parts::before, .diagram .parts::after { content: ""; position: absolute; left: calc((100% - 2 * var(--gap)) / 6); right: calc((100% - 2 * var(--gap)) / 6); height: 2px; background: #8a9a6b; }
+.diagram .parts::before { top: 0; }
+.diagram .parts::after { bottom: 0; }
+.diagram .parts .node { position: relative; width: 100%; border-color: #5d6650; background: #22251f; }
+.diagram .parts .node::before, .diagram .parts .node::after { content: ""; position: absolute; left: calc(50% - 1px); width: 2px; height: 32px; background: #8a9a6b; }
+.diagram .parts .node::before { bottom: calc(100% + 2px); height: 30px; }
+.diagram .parts .node::after { top: calc(100% + 2px); height: 30px; }
+.diagram small { display: block; margin-top: 8px; color: var(--olive); font-size: 14px; }
+@media (max-width: 640px) { .diagram .node { font-size: 15px; } .diagram .parts { --gap: 8px; } .diagram .parts .node { padding: 14px 4px; font-size: 14px; } .diagram small { font-size: 12px; } }
 article .sheet { margin: -16px 0 32px; }
 article .sheet .button { display: inline-block; color: var(--ink); line-height: 1.4; }
 .options { display: grid; gap: 16px; }

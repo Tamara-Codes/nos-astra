@@ -19,7 +19,7 @@ function Header({ t }) {
   const links = [
     [home, t.nav.home],
     [`${home}#offers`, t.nav.offers],
-    ["/resources/", t.nav.resources],
+    ["/guides/", t.nav.resources],
     [`${home}#faq`, t.nav.faq]
   ];
   const items = () => links.map(([href, label]) => <a key={href} href={href} aria-current={href === home ? "page" : undefined}>{label}</a>);
@@ -119,8 +119,8 @@ function Hosting() {
     </table>
     <p className="block-note">{hosting.note}</p>
     <p className="hosting-links">
-      <a className="button" href="/resources/cloud-self-hosted-local/">See the full comparison</a>
-      <a className="hero-secondary" href="/resources/">All resources</a>
+      <a className="button" href="/guides/cloud-self-hosted-local/">See the full comparison</a>
+      <a className="hero-secondary" href="/guides/">All guides</a>
     </p>
   </div></section>;
 }

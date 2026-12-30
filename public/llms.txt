@@ -8,7 +8,7 @@ Contact: hello@nosastra.co
 ## Pages
 
 - [Home](https://www.nosastra.co/): how autonomous agents differ from chatbots, use cases and the two offers.
-- [Resources](https://www.nosastra.co/resources/): guides on where AI agents run (cloud, self-hosted or local) on what a VPS is and on choosing an AI agent system.
+- [Guides](https://www.nosastra.co/guides/): guides on where AI agents run (cloud, self-hosted or local) on what a VPS is and on choosing an AI agent system.
 - [Privacy policy](https://www.nosastra.co/privacy.html)
 
 ## Offers

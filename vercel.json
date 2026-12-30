@@ -1,6 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
+    {"source": "/resources", "destination": "/guides/", "permanent": true},
+    {"source": "/resources/", "destination": "/guides/", "permanent": true},
+    {"source": "/resources/:slug", "destination": "/guides/:slug/", "permanent": true},
+    {"source": "/resources/:slug/", "destination": "/guides/:slug/", "permanent": true},
     {"source": "/work", "destination": "/", "permanent": true},
     {"source": "/work/:path*", "destination": "/", "permanent": true},
     {"source": "/start", "destination": "/", "permanent": true},
