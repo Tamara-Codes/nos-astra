@@ -331,7 +331,7 @@
       @keyframes movie-press { 45% { transform: scale(.9); box-shadow: 0 0 0 8px rgba(179, 197, 137, .3); } }
       .movie-slide { animation: movie-in .6s cubic-bezier(.16, 1, .3, 1) both; }
       .movie-pop { animation: movie-in .45s cubic-bezier(.16, 1, .3, 1) both; }
-      .movie-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+      .movie-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
       .movie .movie-steps button { display: grid; gap: 8px; padding: 0; text-align: left; }
       .movie .movie-steps button[aria-current] { color: var(--paper); }
       .movie-bar { display: block; height: 3px; overflow: hidden; border-radius: 3px; background: var(--line); }
@@ -398,6 +398,7 @@
         .story-grid { display: block; }
         .story-stage { top: 62px; z-index: 2; height: 40vh; background: var(--ink); }
         .story-orb { width: min(36vh, 100%); }
+        .movie .movie-steps button { font-size: 11px; white-space: nowrap; }
         .story-time { padding: 8px 18px; font-size: 24px; }
         .story-event { gap: 6px; padding: 8px 10px; font-size: 12px; }
         .story-event svg { width: 15px; height: 15px; }

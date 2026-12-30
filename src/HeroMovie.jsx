@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 
-// A looping, four-scene illustration of lead research. The company and person are made up.
-const DURATIONS = [3400, 4600, 4600, 5200];
+// A looping, five-scene illustration of lead research. The company and person are made up.
+const DURATIONS = [3400, 4600, 4600, 4800, 5400];
 const after = (delay) => ({ animationDelay: `${delay}s` });
 
 function Starts() {
@@ -48,11 +48,26 @@ function Sends() {
       <p>A draft to Ana at Example Logistics is ready.</p>
       <div className="movie-buttons"><span className="movie-approve">Send</span><span>Edit</span><span>Skip</span></div>
     </div>
-    <p className="movie-status movie-done">✓ Sent. It will follow up in three days.</p>
+    <p className="movie-status movie-done">✓ Sent to Ana.</p>
   </>;
 }
 
-const SCENES = [["Starts", Starts], ["Finds", Finds], ["Writes", Writes], ["You send", Sends]];
+function FollowsUp() {
+  return <>
+    <p className="movie-caption">No reply? It follows up</p>
+    <div className="movie-card movie-slide">
+      <p className="movie-small">3 days later</p>
+      <p>No answer from Ana yet.</p>
+    </div>
+    <div className="movie-paper movie-draft movie-pop" style={after(1.2)}>
+      <p className="movie-draft-label">Follow-up to Ana</p>
+      <p>Hi Ana, just checking you saw my note. Would a short call next week suit you?</p>
+    </div>
+    <p className="movie-status movie-pop" style={after(2.4)}>✓ Follow-up sent. You didn't have to remember.</p>
+  </>;
+}
+
+const SCENES = [["Starts", Starts], ["Finds", Finds], ["Writes", Writes], ["You send", Sends], ["Follow-up", FollowsUp]];
 
 export function HeroMovie() {
   const [still] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);

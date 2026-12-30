@@ -73,8 +73,8 @@ export const content = {
     how: {
       title: "Three things decide what an agent does.",
       items: [
-        ["Schedules", "Routines run at set times, such as a Monday report or a daily stock check."],
-        ["Events", "A new email, order, form or file can start a workflow."],
+        ["Schedule", "Routines run at set times, such as a Monday report or a daily stock check."],
+        ["Event", "A new email, order, form or file can start a workflow."],
         ["Approval", "You decide which actions run on their own and which wait for your yes."]
       ],
       note: "Agents can make mistakes. We start with narrow tasks, limited access and approval steps, and widen them when you are comfortable."
