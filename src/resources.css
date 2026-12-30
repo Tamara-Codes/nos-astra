@@ -15,7 +15,6 @@ article h2 { margin: 40px 0 12px; font-size: 26px; }
 article p, article li { color: #dcdee2; font-size: 17px; line-height: 1.75; }
 article li { margin-bottom: 8px; }
 .back { margin: 0 0 24px; font-size: 14px; }
-article .byline { margin-top: 40px; color: var(--muted); font-size: 14px; }
 .guides { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
 .story { position: relative; display: block; padding: 26px 30px; border: 1px solid rgba(179, 197, 137, .35); border-radius: 18px; background: linear-gradient(120deg, rgba(179, 197, 137, .2), var(--surface) 70%); text-decoration: none; }
 .story-title, .story-card-title { margin: 0; font-family: "Fraunces", Georgia, serif; font-size: clamp(22px, 3.2vw, 30px); font-weight: 600; line-height: 1.2; }
@@ -37,6 +36,8 @@ article .byline { margin-top: 40px; color: var(--muted); font-size: 14px; }
   .is-index main { padding-top: 120px; }
 }
 @media (prefers-reduced-motion: reduce) { .story-card { transition: none; } }
+article .sheet { margin: -16px 0 32px; }
+article .sheet .button { display: inline-block; color: var(--ink); line-height: 1.4; }
 .options { display: grid; gap: 16px; }
 .option { padding: 26px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(160deg, #1d1f1a, var(--surface) 65%); }
 .option.is-marked { border-color: var(--olive); box-shadow: 0 0 44px rgba(179, 197, 137, .16); }

@@ -2,7 +2,7 @@
 // Guides that are written but not published yet are in resources-drafts.js.
 export const options = [
   { name: "Managed cloud", agent: "Provider's server", model: "Cloud provider", headline: "Easy setup and managed infrastructure.", detail: "Typically has usage limits and provider-defined automation options." },
-  { name: "Self-hosted VPS", tag: "My experiment", agent: "Your rented server", model: "Cloud provider", headline: "24/7 availability and custom event-driven automation.", detail: "More control; server and possible model fees, security and upkeep." },
+  { name: "Self-hosted VPS", tag: "My experiment", agent: "Your rented server", model: "Cloud provider", headline: "Can run 24/7, with custom event-driven automation.", detail: "More control; server and possible model fees, security and upkeep." },
   { name: "Local agent + API", agent: "Your computer", model: "Cloud provider", headline: "Direct access to permitted PC files.", detail: "PC must stay on for unattended tasks; possible model fees." },
   { name: "Fully local", agent: "Your computer", model: "Your own hardware", headline: "No external model API fees for local inference.", detail: "Hardware, electricity and performance matter." }
 ];
@@ -20,6 +20,8 @@ export const resourcesPage = {
   intro: "Practical guides for business owners and curious professionals.",
   description: "Plain-language guides to AI agents for business owners, starting with where agents run: cloud, self-hosted or local."
 };
+
+export const cheatSheetUrl = "/ai-agent-hosting-cheat-sheet.pdf";
 
 export const guides = [
   {
