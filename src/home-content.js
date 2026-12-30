@@ -79,15 +79,6 @@ export const content = {
       ],
       note: "Agents can make mistakes. We start with narrow tasks, limited access and approval steps, and widen them when you are comfortable."
     },
-    process: {
-      title: "What working together looks like.",
-      items: [
-        ["Discovery call", "We look at how you work and choose where an agent makes sense."],
-        ["Set up", "We set up your infrastructure and accounts and connect your tools."],
-        ["Build and test", "We build the workflows together and test them with approval steps on."],
-        ["Handover", "You learn to operate and change the system. It stays yours."]
-      ]
-    },
     offers: {
       title: "Two ways to work with us.",
       items: [
@@ -154,7 +145,6 @@ export function homeFallback() {
     ${section(t.useCases.title, `<p>${escape(t.useCases.note)}</p>${t.useCases.items.map(({ title, steps }) => `<h3>${escape(title)}</h3><ol>${steps.map(([when, what]) => `<li>${escape(when)}: ${escape(what)}.</li>`).join("")}</ol>`).join("")}`)}
     ${section(t.difference.title, `<p>${escape(t.difference.intro)}</p>${t.difference.rows.map(([label, hosted, own]) => `<p><strong>${escape(label)}:</strong> ${t.difference.columns[0]}: ${escape(hosted)}. ${t.difference.columns[1]}: ${escape(own)}.</p>`).join("")}`)}
     ${section(t.how.title, `${pairs(t.how.items)}<p>${escape(t.how.note)}</p>`)}
-    ${section(t.process.title, pairs(t.process.items))}
     ${section(t.about.title, `<p>${escape(t.about.copy)}</p><p>${escape(t.about.difference)}</p>`)}
     ${section(t.faq.title, pairs(t.faq.items))}
     ${section(t.contact.title, `<p>${escape(t.contact.copy)}</p><p><a href="mailto:${contactEmail}">${contactEmail}</a></p>`)}

@@ -7,6 +7,7 @@ import { Analytics } from "@vercel/analytics/react";
 
 import { SpeedInsights } from "@vercel/speed-insights/react";
 
+import { AgentStory } from "./AgentStory.jsx";
 import { HeroMovie } from "./HeroMovie.jsx";
 import { content, contactEmail } from "./home-content.js";
 
@@ -125,15 +126,6 @@ function UseCases({ t }) {
   </div></section>;
 }
 
-function HowItWorks({ t }) {
-  const h = t.how;
-  return <section id="how-it-works" className="block"><div className="shell">
-    <div className="section-intro"><h2>{h.title}</h2></div>
-    <ol className="triggers">{h.items.map(([title, copy]) => <li key={title}><h3>{title}</h3><p>{copy}</p></li>)}</ol>
-    <p className="block-note">{h.note}</p>
-  </div></section>;
-}
-
 function Offers({ t, setInterest }) {
   const o = t.offers;
   return <section id="offers" className="block is-panel"><div className="shell">
@@ -166,14 +158,6 @@ function About({ t }) {
   </div></section>;
 }
 
-function Process({ t }) {
-  const p = t.process;
-  return <section id="working-together" className="block is-panel"><div className="shell">
-    <div className="section-intro"><h2>{p.title}</h2></div>
-    <ol className="triggers is-four">{p.items.map(([title, copy]) => <li key={title}><h3>{title}</h3><p>{copy}</p></li>)}</ol>
-  </div></section>;
-}
-
 function Faq({ t }) {
   const f = t.faq;
   return <section id="faq" className="block is-panel"><div className="shell faq">
@@ -201,8 +185,7 @@ function Home({ t }) {
     <Offers t={t} setInterest={setInterest} />
     <UseCases t={t} />
     <Difference t={t} />
-    <HowItWorks t={t} />
-    <Process t={t} />
+    <AgentStory t={t} />
     <About t={t} />
     <Faq t={t} />
     <Contact t={t} interest={interest} setInterest={setInterest} />
