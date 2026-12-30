@@ -43,3 +43,12 @@ html { scrollbar-width: none; }
   .nav-links { gap: 2px; font-size: 13px; }
   .nav-links .nav-contact { margin-left: 0; padding: 8px 12px; }
 }
+
+/* The olive cursor, shared by every page. */
+@media (hover: hover) and (pointer: fine) {
+  body { cursor: url('/cursor-olive.svg?v=3') 6 5, auto; }
+  a, button, select, summary, [role="button"], input[type="checkbox"], input[type="radio"], input[type="submit"], .contact-panel .button, .copy-email { cursor: url('/cursor-olive-active.svg?v=3') 6 5, pointer; }
+  input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]), textarea, [contenteditable="true"] { cursor: text; }
+  button:disabled, .contact-panel .button:disabled { cursor: not-allowed; }
+}
+

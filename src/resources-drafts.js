@@ -3,20 +3,6 @@
 // and add its address to public/sitemap.xml.
 export const drafts = [
   {
-    slug: "what-is-a-vps",
-    title: "What is a VPS, and why would an AI agent need one?",
-    summary: "A beginner's guide to the small server that keeps an agent awake.",
-    body: [
-      { p: "VPS stands for virtual private server. It is a computer you rent from a hosting company. It is one slice of a larger machine in a data centre, with its own operating system, storage and access details. You reach it over the internet." },
-      { h: "Why an agent benefits from one" },
-      { list: ["It stays on. A Monday morning report does not depend on your laptop being open.", "It can receive events, such as a new form or message, at any hour.", "It keeps the agent apart from your personal computer and files.", "The account can be in your name, so the system stays yours."] },
-      { h: "What it does not do" },
-      { p: "A small VPS runs the agent, not a large AI model. The agent usually calls a model online. Renting your own server also does not make the setup private or secure by itself." },
-      { h: "What you take on" },
-      { list: ["Installing updates.", "Limiting who can log in, preferably with keys instead of passwords.", "Protecting the passwords and API keys the agent uses.", "Making backups and checking that they can be restored.", "Noticing when something has stopped."] }
-    ]
-  },
-  {
     slug: "models-vs-agents",
     title: "AI models and AI agents",
     summary: "The model is one part. The agent is the system around it.",

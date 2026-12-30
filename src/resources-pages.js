@@ -10,22 +10,33 @@ const facets = "M 32 2 Q 35.99 15.99 39.64 21.48 L 32 32 Z M 60.53 22.73 Q 48.46
 
 const links = `<a href="/">Home</a><a href="/#offers">Offers</a><a href="/resources/" aria-current="page">Resources</a><a href="/#faq">FAQ</a>`;
 
-// A title strip that opens into a picture card on hover; on touch screens the card is always shown.
-const card = (g) => `<li><a class="story" href="/resources/${g.slug}/">
-  <h2 class="story-title">${escape(g.title)}</h2>
-  <div class="story-card">
-    <div class="story-tiles" aria-hidden="true">${g.options.map((o) => `<span${o.tag ? ' class="is-marked"' : ""}>${escape(o.name)}</span>`).join("")}</div>
-    <p class="story-card-title" aria-hidden="true">${escape(g.title)}</p>
-    <p>${escape(g.summary)}</p>
-    <p class="story-meta">Read the guide →</p>
-  </div>
+const thumbnail = (g) => g.options
+  ? `<div class="story-tiles">${g.options.map((o) => `<span${o.tag ? ' class="is-marked"' : ""}>${escape(o.name)}</span>`).join("")}</div>`
+  : `<span class="word">VPS</span>`;
+
+const card = (g) => `<li><a class="card" href="/resources/${g.slug}/">
+  <div class="card-thumb" aria-hidden="true">${thumbnail(g)}</div>
+  <h2>${escape(g.title)}</h2>
+  <p>${escape(g.summary)}</p>
+  <p class="card-meta">Read the guide →</p>
 </a></li>`;
+
+const block = (part) => {
+  if (part.h) return `<h2>${escape(part.h)}</h2>`;
+  if (part.list) return `<ul>${part.list.map((item) => `<li>${escape(item)}</li>`).join("")}</ul>`;
+  return `<p>${escape(part.p)}</p>`;
+};
 
 const option = (o) => `<section class="option${o.tag ? " is-marked" : ""}">
   <h2>${escape(o.name)}${o.tag ? ` <span>${escape(o.tag)}</span>` : ""}</h2>
   <dl><div><dt>Agent runs on</dt><dd>${escape(o.agent)}</dd></div><i aria-hidden="true">→</i><div><dt>Model runs on</dt><dd>${escape(o.model)}</dd></div></dl>
   <p><strong>${escape(o.headline)}</strong> ${escape(o.detail)}</p>
 </section>`;
+
+const sheet = (guide) => `<p class="sheet"><a class="button" href="${cheatSheetUrl}" download>Download the cheat sheet (PDF)</a></p>
+  <div class="options">${guide.options.map(option).join("")}</div>
+  <div class="callout"><h2>${escape(guide.callout.title)}</h2><p>${escape(guide.callout.text)}</p></div>
+  <ul class="notes">${guide.notes.map((note) => `<li>${escape(note)}</li>`).join("")}</ul>`;
 
 const page = ({ title, description, path, main }) => `<!doctype html>
 <html lang="en">
@@ -83,11 +94,8 @@ export function writeResourcePages() {
       title: guide.title,
       description: guide.summary,
       path: `/resources/${guide.slug}/`,
-      main: `<article><p class="back"><a href="/resources/">← Resources</a></p><h1>${escape(guide.heading)}</h1><p class="lead">${escape(guide.summary)}</p>
-        <p class="sheet"><a class="button" href="${cheatSheetUrl}" download>Download the cheat sheet (PDF)</a></p>
-        <div class="options">${guide.options.map(option).join("")}</div>
-        <div class="callout"><h2>${escape(guide.callout.title)}</h2><p>${escape(guide.callout.text)}</p></div>
-        <ul class="notes">${guide.notes.map((note) => `<li>${escape(note)}</li>`).join("")}</ul></article>
+      main: `<article><p class="back"><a href="/resources/">← Resources</a></p><h1>${escape(guide.heading)}</h1>${guide.options ? `<p class="lead">${escape(guide.summary)}</p>` : ""}
+        ${guide.options ? sheet(guide) : guide.body.map(block).join("")}</article>
         <aside class="download"><div><h2>Want help setting one up?</h2><p>Private implementation or a small live workshop.</p></div><a class="button" href="/#offers">See the offers</a></aside>`
     });
   }
